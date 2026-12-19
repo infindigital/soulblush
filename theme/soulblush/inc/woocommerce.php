@@ -1,0 +1,79 @@
+<?php
+/**
+ * WooCommerce integration: layout hooks, ajax fragments, shop UI.
+ */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+if ( ! class_exists( 'WooCommerce' ) ) { return; }
+
+// We ship complete styling (assets/css/shop.css), so drop the stock WooCommerce stylesheets.
+add_filter( 'woocommerce_enqueue_styles', '__return_empty_array' );
+
+add_filter( 'loop_shop_columns', function () { return 4; } );
+add_filter( 'loop_shop_per_page', function () { return 16; } );
+add_filter( 'woocommerce_output_related_products_args', function ( $args ) {
+	$args['posts_per_page'] = 4;
+	$args['columns']        = 4;
+	return $args;
+} );
+
+// Replace the default content wrappers.
+remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10 );
+remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
+remove_action( 'woocommerce_before_main_content', 'woocommerce_breadcrumb', 20 );
+remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
+add_filter( 'woocommerce_show_page_title', '__return_false' );
+remove_action( 'woocommerce_archive_description', 'woocommerce_taxonomy_archive_description', 10 );
+remove_action( 'woocommerce_archive_description', 'woocommerce_product_archive_description', 10 );
+
+add_action( 'woocommerce_before_main_content', function () {
+	if ( is_shop() || is_product_taxonomy() ) {
+		get_template_part( 'template-parts/shop-hero' );
+	}
+	echo '<div class="sb-shop-wrap"><div class="container">';
+}, 10 );
+add_action( 'woocommerce_after_main_content', function () {
+	echo '</div></div>';
+}, 10 );
+
+// Filter pills above the loop.
+add_action( 'woocommerce_before_shop_loop', function () {
+	get_template_part( 'template-parts/shop-filters' );
+}, 5 );
+remove_action( 'woocommerce_before_shop_loop', 'woocommerce_result_count', 20 );
+
+// Breadcrumb above the single product.
+add_action( 'woocommerce_before_single_product', 'woocommerce_breadcrumb', 5 );
+
+// Single product extras.
+add_action( 'woocommerce_single_product_summary', function () {
+	get_template_part( 'template-parts/product-perks' );
+}, 45 );
+add_filter( 'woocommerce_product_get_rating_html', function ( $html ) { return $html; } );
+
+// Related products heading.
+add_filter( 'woocommerce_product_related_products_heading', function () {
+	return __( 'You may also love', 'soulblush' );
+} );
+
+// Cart count + mini cart refresh via WooCommerce fragments.
+add_filter( 'woocommerce_add_to_cart_fragments', function ( $fragments ) {
+	$n = sb_cart_count();
+	$fragments['span.sb-cart-count'] = '<span class="sb-cart-count' . ( $n ? ' has-items' : '' ) . '" data-count="' . (int) $n . '">' . (int) $n . '</span>';
+	$fragments['span.sb-drawer-count'] = '<span class="sb-drawer-count">' . (int) $n . '</span>';
+	return $fragments;
+} );
+
+// Make the loop add-to-cart button read nicely inside cards.
+add_filter( 'woocommerce_product_add_to_cart_text', function ( $text, $product ) {
+	return $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock() ? __( 'Add to bag', 'soulblush' ) : $text;
+}, 10, 2 );
+add_filter( 'woocommerce_product_single_add_to_cart_text', function () {
+	return __( 'Add to bag', 'soulblush' );
+} );
+
+// Wrap the single-product image gallery + summary in a stable layout container.
+add_filter( 'body_class', function ( $c ) {
+	$c[] = 'sb-wc';
+	return $c;
+} );
