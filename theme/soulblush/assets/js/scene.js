@@ -87,6 +87,29 @@
 	/* ---------------------------------------------------------------- */
 	/* ---------------------------------------------------------------- */
 	/* HERO: full-width banner slider                                    */
+	function initBotHero() {
+		var root = $('[data-bh]'); if (!root) return;
+		var chars = $$('[data-bh-ch]', root), plant = $('[data-bh-plant]', root), fades = $$('[data-bh-fade]', root), bgs = $$('[data-bh-bg]', root);
+		if (!w.gsap || reduce) return;
+		gsap.set(chars, { yPercent: 115 }); gsap.set(plant, { y: 160, opacity: 0, scale: .92, rotate: -4 }); gsap.set(fades, { y: 18, opacity: 0 });
+		function intro() {
+			var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+			tl.to(chars, { yPercent: 0, duration: 1.4, stagger: .06 }, 0)
+			  .to(plant, { y: 0, opacity: 1, scale: 1, rotate: 0, duration: 1.8 }, .25)
+			  .to(fades, { y: 0, opacity: 1, duration: .9, stagger: .1, clearProps: 'transform,opacity' }, .9)
+			  .add(function () {
+				gsap.to(plant, { yPercent: -2.2, rotate: 1.2, duration: 5, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+			  }, 2);
+		}
+		if (w.SBRevealed) intro(); else { w.addEventListener('sb:reveal', intro, { once: true }); setTimeout(intro, 6000); }
+		if (!coarse) {
+			var px = gsap.quickTo(plant, 'x', { duration: 1.2, ease: 'power3.out' });
+			root.addEventListener('mousemove', function (e) { var r = root.getBoundingClientRect(); px(((e.clientX - r.left) / r.width - .5) * -34); });
+			bgs.forEach(function (b, i) { var bx = gsap.quickTo(b, 'x', { duration: 1.6, ease: 'power3.out' }); root.addEventListener('mousemove', function (e) { var r = root.getBoundingClientRect(); bx(((e.clientX - r.left) / r.width - .5) * (i ? -50 : 50)); }); });
+		}
+		if (ST) bgs.forEach(function (b, i) { gsap.to(b, { y: i ? -120 : 140, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true } }); });
+	}
+
 	/* ---------------------------------------------------------------- */
 	function initBanner() {
 		var root = $('[data-banner]'); if (!root) return;
@@ -252,6 +275,6 @@
 		if (ST && !reduce) gsap.from($$('.sb-pwstrip__item', pw), { y: 50, opacity: 0, duration: .9, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: $('.sb-pwstrip', pw), start: 'top 90%', once: true }, clearProps: 'opacity,y' });
 	}
 
-	function boot() { initBanner(); initPicks(); initReviews(); initIngredients(); initSpot(); initPowders(); if (ST) ST.refresh(); }
+	function boot() { initBotHero(); initBanner(); initPicks(); initReviews(); initIngredients(); initSpot(); initPowders(); if (ST) ST.refresh(); }
 	if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
 })(window, document);
