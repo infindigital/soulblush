@@ -9,19 +9,19 @@ $total = sb_product_total();
 
 /* ---- hero slides: cut-out art ships with the theme, links resolve to real products ---- */
 $slides = array(
-	array( 'slug' => 'soulblush-stardust-skin-brightening-day-and-night-cream-60gm', 'art' => 'stardust', 'short' => 'Stardust', 'word' => 'Stardust', 'kicker' => 'Brightening · Day & night', 'name' => 'Stardust cream', 'sub' => 'Alpha arbutin + COQ10', 'tint' => '#e3edb4', 'items' => 'mint,mint2,rose,spark,spark,seed' ),
-	array( 'slug' => 'multani-mitti', 'art' => 'multani', 'short' => 'Multani', 'word' => 'Multani', 'kicker' => 'Pure powders', 'name' => 'Multani Mitti', 'sub' => 'Pure, simple, beautiful', 'tint' => '#f1dfb4', 'items' => 'mint,rose,seed,seed,spark' ),
-	array( 'slug' => 'orange-lip-balm', 'art' => 'orange', 'short' => 'Orange balm', 'word' => 'Citrus', 'kicker' => 'Lip care', 'name' => 'Orange lip balm', 'sub' => 'For pigmented lips', 'tint' => '#fadcb4', 'items' => 'citrus,citrus,mint2,spark,spark' ),
-	array( 'slug' => 'rosemary-hair-mist-120ml', 'art' => 'mist', 'short' => 'Hair mist', 'word' => 'Rosemary', 'kicker' => 'Hair care', 'name' => 'Rosemary hair mist', 'sub' => '120 ml', 'tint' => '#d3e7c6', 'items' => 'mint2,mint,mint2,spark' ),
-	array( 'slug' => 'glow-serum-vitamin-c-hyaluronic-acid-15ml', 'art' => 'glow', 'short' => 'Glow serum', 'word' => 'Glow', 'kicker' => 'Vitamin C · Niacinamide', 'name' => 'Glow serum', 'sub' => 'Five actives, one finish', 'tint' => '#fbe6b0', 'items' => 'citrus,citrus,mint,spark,spark' ),
-	array( 'slug' => 'soulblush-colrem-blush-lip-gloss-oil', 'art' => 'gloss', 'short' => 'Gloss oil', 'word' => 'Blush', 'kicker' => 'Colrem · Lips', 'name' => 'Lip gloss oil', 'sub' => 'Glassy, nourishing shine', 'tint' => '#f7d4d6', 'items' => 'rose,rose,rose,mint2,spark' ),
-	array( 'slug' => 'soulblush-onion-seed-intensive-rejuvenate-hair-serum-30ml', 'art' => 'serum', 'short' => 'Hair serum', 'word' => 'Onion', 'kicker' => 'Hair care', 'name' => 'Onion seed hair serum', 'sub' => 'Intensive rejuvenate · 30 ml', 'tint' => '#e4dcc4', 'items' => 'seed,seed,mint2,mint,spark' ),
-	array( 'slug' => 'nila-glow-bar', 'art' => 'nila', 'short' => 'Nila bar', 'word' => 'Nila', 'kicker' => 'Body care', 'name' => 'Nila glow bar', 'sub' => 'Deep-blue botanical soap', 'tint' => '#d3e3ec', 'items' => 'mint,mint2,seed,spark,spark' ),
+	array( 'slug' => 'glow-serum-vitamin-c-hyaluronic-acid-15ml', 'short' => 'Glow serum', 'kicker' => 'Vitamin C · Hyaluronic acid', 'bg' => '#f8e8a2' ),
+	array( 'slug' => 'soulblush-stardust-skin-brightening-day-and-night-cream-60gm', 'short' => 'Stardust cream', 'kicker' => 'Brightening · Day & night', 'bg' => '#cfe3b4' ),
+	array( 'slug' => 'orange-lip-balm', 'short' => 'Orange lip balm', 'kicker' => 'Lip care', 'bg' => '#fbd5a6' ),
+	array( 'slug' => 'soulblush-bulgarian-rose-petals-powder', 'short' => 'Rose powder', 'kicker' => 'Pure powders', 'bg' => '#f1c8d3' ),
+	array( 'slug' => 'soulblush-russian-blue-clay', 'short' => 'Blue clay', 'kicker' => 'Pure clays', 'bg' => '#c6d9ec' ),
+	array( 'slug' => 'soul-blush-watermelon-glow-mask-35gm', 'short' => 'Watermelon mask', 'kicker' => 'Hydrating gel mask', 'bg' => '#f6b9b3' ),
 );
 foreach ( $slides as $i => $s ) {
 	$p = sb_product_by_slug( $s['slug'] );
 	$slides[ $i ]['url']   = $p ? $p['url'] : sb_shop_url();
 	$slides[ $i ]['price'] = $p ? $p['price'] : 0;
+	$slides[ $i ]['img']   = $p ? $p['img_large'] : '';
+	$slides[ $i ]['name']  = $p ? sb_title( $p['name'] ) : $s['short'];
 }
 ?>
 

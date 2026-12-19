@@ -154,3 +154,5 @@ function sb_render( $file, $title, $body_class, callable $content ) {
 	file_put_contents( __DIR__ . '/../preview/' . $file, $html );
 	echo "wrote preview/$file (" . round( strlen( $html ) / 1024 ) . " KB)\n";
 }
+
+if ( ! function_exists( 'wp_list_pluck' ) ) { function wp_list_pluck( $list, $field ) { return array_map( function ( $r ) use ( $field ) { return $r[ $field ]; }, $list ); } }
