@@ -47,6 +47,9 @@ foreach ( $review_defs as $rd ) { $rp = sb_product_by_slug( $rd['slug'] ); if ( 
 <!-- ===================== VIDEO REVIEWS ===================== -->
 <?php get_template_part( 'template-parts/home-reviews', null, array( 'reviews' => $reviews ) ); ?>
 
+<!-- ===================== INGREDIENTS ===================== -->
+<?php get_template_part( 'template-parts/home-ingredients' ); ?>
+
 <!-- ===================== MARQUEE ===================== -->
 <section class="sb-band" aria-hidden="true">
 	<div class="sb-marquee sb-marquee--big" data-marquee data-speed="0.6">
