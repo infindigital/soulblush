@@ -21,6 +21,7 @@ function esc_attr_e( $s ) { echo esc_attr( $s ); }
 function __( $s ) { return $s; }
 function _e( $s ) { echo $s; }
 function wp_kses_post( $s ) { return $s; }
+function wp_kses( $s, $allowed = array() ) { return $s; }
 function wp_strip_all_tags( $s ) { return strip_tags( $s ); }
 function sanitize_title( $s ) { return strtolower( preg_replace( '/[^a-z0-9-]+/i', '-', (string) $s ) ); }
 function wp_unslash( $s ) { return $s; }

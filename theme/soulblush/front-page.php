@@ -9,12 +9,12 @@ $total = sb_product_total();
 
 /* ---- hero slides: cut-out art ships with the theme, links resolve to real products ---- */
 $slides = array(
-	array( 'slug' => 'glow-serum-vitamin-c-hyaluronic-acid-15ml', 'short' => 'Glow serum', 'kicker' => 'Vitamin C · Hyaluronic acid', 'bg' => '#f8e8a2' ),
-	array( 'slug' => 'soulblush-stardust-skin-brightening-day-and-night-cream-60gm', 'short' => 'Stardust cream', 'kicker' => 'Brightening · Day & night', 'bg' => '#cfe3b4' ),
-	array( 'slug' => 'orange-lip-balm', 'short' => 'Orange lip balm', 'kicker' => 'Lip care', 'bg' => '#fbd5a6' ),
-	array( 'slug' => 'soulblush-bulgarian-rose-petals-powder', 'short' => 'Rose powder', 'kicker' => 'Pure powders', 'bg' => '#f1c8d3' ),
-	array( 'slug' => 'soulblush-russian-blue-clay', 'short' => 'Blue clay', 'kicker' => 'Pure clays', 'bg' => '#c6d9ec' ),
-	array( 'slug' => 'soul-blush-watermelon-glow-mask-35gm', 'short' => 'Watermelon mask', 'kicker' => 'Hydrating gel mask', 'bg' => '#f6b9b3' ),
+	array( 'slug' => 'glow-serum-vitamin-c-hyaluronic-acid-15ml', 'short' => 'Glow serum', 'kicker' => 'Vitamin C · Hyaluronic acid', 'head' => 'Glow, <em>naturally.</em>', 'sub' => 'Our five-active glow serum for a brighter, plumper-looking finish.', 'bg' => '#f8e8a2' ),
+	array( 'slug' => 'soulblush-stardust-skin-brightening-day-and-night-cream-60gm', 'short' => 'Stardust cream', 'kicker' => 'Day & night brightening', 'head' => 'Skin that <em>blushes.</em>', 'sub' => 'Alpha arbutin and COQ10 in one soft, brightening cream.', 'bg' => '#cfe3b4' ),
+	array( 'slug' => 'orange-lip-balm', 'short' => 'Orange lip balm', 'kicker' => 'Lip care', 'head' => 'Soft lips, <em>sun-kissed.</em>', 'sub' => 'A nourishing balm made for pigmented, dry lips.', 'bg' => '#fbd5a6' ),
+	array( 'slug' => 'soulblush-bulgarian-rose-petals-powder', 'short' => 'Rose petal powder', 'kicker' => 'Pure powders', 'head' => 'Pure petals, <em>pure skin.</em>', 'sub' => 'Finely milled Bulgarian rose petals for masks and rituals.', 'bg' => '#f1c8d3' ),
+	array( 'slug' => 'soulblush-russian-blue-clay', 'short' => 'Russian blue clay', 'kicker' => 'Pure clays', 'head' => 'Reset with <em>mineral clay.</em>', 'sub' => 'Draws out impurities and leaves skin feeling fresh.', 'bg' => '#c6d9ec' ),
+	array( 'slug' => 'soul-blush-watermelon-glow-mask-35gm', 'short' => 'Watermelon glow mask', 'kicker' => 'Hydrating gel mask', 'head' => 'A drink of <em>hydration.</em>', 'sub' => 'A cooling watermelon gel mask for tired, thirsty skin.', 'bg' => '#f6b9b3' ),
 );
 foreach ( $slides as $i => $s ) {
 	$p = sb_product_by_slug( $s['slug'] );
@@ -23,10 +23,29 @@ foreach ( $slides as $i => $s ) {
 	$slides[ $i ]['img']   = $p ? $p['img_large'] : '';
 	$slides[ $i ]['name']  = $p ? sb_title( $p['name'] ) : $s['short'];
 }
+
+/* ---- video reviews: add an mp4 URL (WordPress media library) as 'video' to play real review videos ---- */
+$review_defs = array(
+	array( 'slug' => 'colrem-blush-liquid-lipstick', 'video' => '' ),
+	array( 'slug' => 'soulblush-pure-glow-rice-skin-tint-bbcc-cream-35gm', 'video' => '' ),
+	array( 'slug' => 'soulblush-goatmilk-cleansing-milk', 'video' => '' ),
+	array( 'slug' => 'soulblush-pure-organic-aloevera-gel-for-skin-and-hair', 'video' => '' ),
+	array( 'slug' => 'soulblush-pearl-milk-of-roses-moisturizer-60gm', 'video' => '' ),
+	array( 'slug' => 'soulblush-juinor-care-saffy-and-soft-face-wash-120ml-2', 'video' => '' ),
+	array( 'slug' => 'colrem-blush-liquid-lipstick-2', 'video' => '' ),
+);
+$reviews = array();
+foreach ( $review_defs as $rd ) { $rp = sb_product_by_slug( $rd['slug'] ); if ( $rp ) { $reviews[] = array( 'product' => $rp, 'video' => $rd['video'] ); } }
 ?>
 
 <!-- ===================== HERO SCENE ===================== -->
 <?php get_template_part( 'template-parts/home-hero', null, array( 'slides' => $slides ) ); ?>
+
+<!-- ===================== BEST SELLERS (coverflow) ===================== -->
+<?php get_template_part( 'template-parts/home-picks', null, array( 'best' => sb_products( array( 'limit' => 10, 'orderby' => 'popularity' ) ) ) ); ?>
+
+<!-- ===================== VIDEO REVIEWS ===================== -->
+<?php get_template_part( 'template-parts/home-reviews', null, array( 'reviews' => $reviews ) ); ?>
 
 <!-- ===================== MARQUEE ===================== -->
 <section class="sb-band" aria-hidden="true">
@@ -67,9 +86,6 @@ foreach ( $slides as $i => $s ) {
 		</div>
 	</div>
 </section>
-
-<!-- ===================== BEST SELLERS (coverflow) ===================== -->
-<?php get_template_part( 'template-parts/home-picks', null, array( 'best' => sb_products( array( 'limit' => 9, 'orderby' => 'popularity' ) ) ) ); ?>
 
 <!-- ===================== PHILOSOPHY (scroll-scrubbed text) ===================== -->
 <section class="sb-section sb-philo" id="story">
