@@ -189,12 +189,11 @@
 
 	function initIngredients() {
 		var root = $('[data-ing2]'); if (!root || !ST || reduce) return;
-		var pills = $$('[data-ing2-pill]', root), panel = $('[data-ing2-panel]', root), bottle = $('[data-ing2-bottle]', root);
-		var tl = gsap.timeline({ scrollTrigger: { trigger: root, start: 'top 70%', once: true } });
-		tl.from(bottle, { y: 80, opacity: 0, duration: 1.1, ease: 'expo.out' })
-		  .from(panel, { x: -60, opacity: 0, duration: .9, ease: 'expo.out' }, .2)
-		  .from(pills, { scale: .6, y: 16, opacity: 0, duration: .7, stagger: .12, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, .5);
-		gsap.to($('.sb-ing2__bg', root), { xPercent: -6, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true } });
+		var pills = $$('[data-ing2-pill]', root), panel = $('[data-ing2-panel]', root), img = $('[data-ing2-img]', root), media = $('[data-ing2-media]', root);
+		gsap.fromTo(img, { scale: 1.14 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom 40%', scrub: true } });
+		var tl = gsap.timeline({ scrollTrigger: { trigger: media, start: 'top 65%', once: true } });
+		tl.from(panel, { x: -60, opacity: 0, duration: .9, ease: 'expo.out' })
+		  .from(pills, { scale: .6, y: 16, opacity: 0, duration: .7, stagger: .14, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, .3);
 	}
 
 	/* ---------------------------------------------------------------- */
