@@ -187,6 +187,16 @@
 		if (ST && !reduce) gsap.from(items, { y: 70, opacity: 0, duration: 1, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: tr, start: 'top 88%', once: true }, clearProps: 'transform,opacity' });
 	}
 
+	function initIngredients() {
+		var root = $('[data-ing2]'); if (!root || !ST || reduce) return;
+		var pills = $$('[data-ing2-pill]', root), panel = $('[data-ing2-panel]', root), bottle = $('[data-ing2-bottle]', root);
+		var tl = gsap.timeline({ scrollTrigger: { trigger: root, start: 'top 70%', once: true } });
+		tl.from(bottle, { y: 80, opacity: 0, duration: 1.1, ease: 'expo.out' })
+		  .from(panel, { x: -60, opacity: 0, duration: .9, ease: 'expo.out' }, .2)
+		  .from(pills, { scale: .6, y: 16, opacity: 0, duration: .7, stagger: .12, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, .5);
+		gsap.to($('.sb-ing2__bg', root), { xPercent: -6, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true } });
+	}
+
 	/* ---------------------------------------------------------------- */
 	/* Static floating layers (spotlight + powders)                      */
 	/* ---------------------------------------------------------------- */
@@ -243,6 +253,6 @@
 		if (ST && !reduce) gsap.from($$('.sb-pwstrip__item', pw), { y: 50, opacity: 0, duration: .9, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: $('.sb-pwstrip', pw), start: 'top 90%', once: true }, clearProps: 'opacity,y' });
 	}
 
-	function boot() { initBanner(); initPicks(); initReviews(); initSpot(); initPowders(); if (ST) ST.refresh(); }
+	function boot() { initBanner(); initPicks(); initReviews(); initIngredients(); initSpot(); initPowders(); if (ST) ST.refresh(); }
 	if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
 })(window, document);
