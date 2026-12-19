@@ -177,8 +177,8 @@
 			if (m && v) m.addEventListener('click', function (e) { e.stopPropagation(); v.muted = !v.muted; m.classList.toggle('is-on', !v.muted); });
 		});
 		dots.forEach(function (dt, i) { dt.addEventListener('click', function () { items[i].click(); }); });
-		// start centred on the middle card
-		var mi = Math.floor(items.length / 2);
+		// start on the first card (the real video)
+		var mi = 0;
 		function centre() { tr.scrollLeft = items[mi].offsetLeft + items[mi].offsetWidth / 2 - tr.clientWidth / 2; update(); }
 		centre(); w.addEventListener('load', centre);
 		if (ST && !reduce) gsap.from(items, { y: 70, opacity: 0, duration: 1, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: tr, start: 'top 88%', once: true }, clearProps: 'transform,opacity' });
