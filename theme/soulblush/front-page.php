@@ -43,13 +43,10 @@ foreach ( $review_defs as $rd ) { $rp = sb_product_by_slug( $rd['slug'] ); if ( 
 <?php get_template_part( 'template-parts/home-hero', null, array( 'slides' => $slides ) ); ?>
 
 <!-- ===================== MISSION + CARDS ===================== -->
-<?php get_template_part( 'template-parts/home-mission', null, array( 'cards' => $slides ) ); ?>
+<?php get_template_part( 'template-parts/home-mission', null, array( 'best' => sb_products( array( 'limit' => 5, 'orderby' => 'popularity' ) ) ) ); ?>
 
 <!-- ===================== VIDEO REVIEWS ===================== -->
 <?php get_template_part( 'template-parts/home-reviews', null, array( 'reviews' => $reviews ) ); ?>
-
-<!-- ===================== BEST SELLERS (coverflow) ===================== -->
-<?php get_template_part( 'template-parts/home-picks', null, array( 'best' => sb_products( array( 'limit' => 10, 'orderby' => 'popularity' ) ) ) ); ?>
 
 <!-- ===================== INGREDIENTS ===================== -->
 <?php get_template_part( 'template-parts/home-ingredients' ); ?>
