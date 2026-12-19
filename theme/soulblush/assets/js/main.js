@@ -501,6 +501,7 @@
 		var loader = $('.sb-loader'), c = $('.sb-curtain');
 		var seen = false; try { seen = sessionStorage.getItem('sb-seen') === '1'; sessionStorage.setItem('sb-seen', '1'); } catch (e) {}
 		function reveal() {
+			w.SBRevealed = true; try { w.dispatchEvent(new Event('sb:reveal')); } catch (e) {}
 			if (heroIntro) heroIntro();
 			else if (c && !reduce && $('.sb-page-hero .container > *')) gsap.fromTo($$('.sb-page-hero .container > *'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: .1, duration: 1 });
 			ScrollTrigger.refresh();

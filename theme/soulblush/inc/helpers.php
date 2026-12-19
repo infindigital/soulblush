@@ -110,6 +110,7 @@ if ( ! function_exists( 'sb_normalize_product' ) ) {
 
 		return array(
 			'id'        => $p->get_id(),
+			'slug'      => $p->get_slug(),
 			'name'      => $p->get_name(),
 			'url'       => get_permalink( $p->get_id() ),
 			'price'     => (float) $p->get_price(),

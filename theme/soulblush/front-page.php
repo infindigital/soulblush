@@ -9,10 +9,14 @@ $total = sb_product_total();
 
 /* ---- hero slides: cut-out art ships with the theme, links resolve to real products ---- */
 $slides = array(
-	array( 'slug' => 'soulblush-stardust-skin-brightening-day-and-night-cream-60gm', 'art' => 'stardust', 'sats' => array( 'gloss', 'serum' ), 'kicker' => 'Brightening · Day & night', 'name' => 'Stardust cream', 'sub' => 'Alpha arbutin + COQ10', 'tint' => '#dfeab0' ),
-	array( 'slug' => 'multani-mitti', 'art' => 'multani', 'sats' => array( 'mist', 'orange' ), 'kicker' => 'Pure powders', 'name' => 'Multani Mitti', 'sub' => 'Pure, simple, beautiful', 'tint' => '#efdcb0' ),
-	array( 'slug' => 'orange-lip-balm', 'art' => 'orange', 'sats' => array( 'nila', 'serum' ), 'kicker' => 'Lip care', 'name' => 'Orange lip balm', 'sub' => 'For pigmented lips', 'tint' => '#f6d9b0' ),
-	array( 'slug' => 'rosemary-hair-mist-120ml', 'art' => 'mist', 'sats' => array( 'stardust', 'gloss' ), 'kicker' => 'Hair care', 'name' => 'Rosemary hair mist', 'sub' => '120 ml', 'tint' => '#cfe4c2' ),
+	array( 'slug' => 'soulblush-stardust-skin-brightening-day-and-night-cream-60gm', 'art' => 'stardust', 'short' => 'Stardust', 'word' => 'Stardust', 'kicker' => 'Brightening · Day & night', 'name' => 'Stardust cream', 'sub' => 'Alpha arbutin + COQ10', 'tint' => '#e3edb4', 'items' => 'mint,mint2,rose,spark,spark,seed' ),
+	array( 'slug' => 'multani-mitti', 'art' => 'multani', 'short' => 'Multani', 'word' => 'Multani', 'kicker' => 'Pure powders', 'name' => 'Multani Mitti', 'sub' => 'Pure, simple, beautiful', 'tint' => '#f1dfb4', 'items' => 'mint,rose,seed,seed,spark' ),
+	array( 'slug' => 'orange-lip-balm', 'art' => 'orange', 'short' => 'Orange balm', 'word' => 'Citrus', 'kicker' => 'Lip care', 'name' => 'Orange lip balm', 'sub' => 'For pigmented lips', 'tint' => '#fadcb4', 'items' => 'citrus,citrus,mint2,spark,spark' ),
+	array( 'slug' => 'rosemary-hair-mist-120ml', 'art' => 'mist', 'short' => 'Hair mist', 'word' => 'Rosemary', 'kicker' => 'Hair care', 'name' => 'Rosemary hair mist', 'sub' => '120 ml', 'tint' => '#d3e7c6', 'items' => 'mint2,mint,mint2,spark' ),
+	array( 'slug' => 'glow-serum-vitamin-c-hyaluronic-acid-15ml', 'art' => 'glow', 'short' => 'Glow serum', 'word' => 'Glow', 'kicker' => 'Vitamin C · Niacinamide', 'name' => 'Glow serum', 'sub' => 'Five actives, one finish', 'tint' => '#fbe6b0', 'items' => 'citrus,citrus,mint,spark,spark' ),
+	array( 'slug' => 'soulblush-colrem-blush-lip-gloss-oil', 'art' => 'gloss', 'short' => 'Gloss oil', 'word' => 'Blush', 'kicker' => 'Colrem · Lips', 'name' => 'Lip gloss oil', 'sub' => 'Glassy, nourishing shine', 'tint' => '#f7d4d6', 'items' => 'rose,rose,rose,mint2,spark' ),
+	array( 'slug' => 'soulblush-onion-seed-intensive-rejuvenate-hair-serum-30ml', 'art' => 'serum', 'short' => 'Hair serum', 'word' => 'Onion', 'kicker' => 'Hair care', 'name' => 'Onion seed hair serum', 'sub' => 'Intensive rejuvenate · 30 ml', 'tint' => '#e4dcc4', 'items' => 'seed,seed,mint2,mint,spark' ),
+	array( 'slug' => 'nila-glow-bar', 'art' => 'nila', 'short' => 'Nila bar', 'word' => 'Nila', 'kicker' => 'Body care', 'name' => 'Nila glow bar', 'sub' => 'Deep-blue botanical soap', 'tint' => '#d3e3ec', 'items' => 'mint,mint2,seed,spark,spark' ),
 );
 foreach ( $slides as $i => $s ) {
 	$p = sb_product_by_slug( $s['slug'] );
@@ -21,71 +25,8 @@ foreach ( $slides as $i => $s ) {
 }
 ?>
 
-<!-- ===================== HERO ===================== -->
-<section class="sb-hero" data-hero>
-	<div class="sb-hero__bg" aria-hidden="true">
-		<span class="sb-blob sb-blob--1"></span><span class="sb-blob sb-blob--2"></span><span class="sb-blob sb-blob--3"></span>
-		<span class="sb-grain"></span>
-	</div>
-	<?php sb_leaves( 14 ); ?>
-
-	<div class="container sb-hero__grid">
-		<div class="sb-hero__copy">
-			<p class="eyebrow" data-hero-in><span class="dot"></span>Natural skincare · Mangaluru</p>
-			<h1 class="sb-hero__title" data-split="lines">
-				<span class="line">Get your</span>
-				<span class="line">natural skin</span>
-				<span class="line"><em>in a natural</em> way.</span>
-			</h1>
-			<p class="lead" data-hero-in>Skin, hair, lip and body care made with eco-certified organic ingredients — glycerites, herbs and essential oils, bottled for a calmer, brighter you.</p>
-			<div class="sb-hero__cta" data-hero-in>
-				<a class="btn btn--primary magnetic" href="<?php echo esc_url( sb_shop_url() ); ?>"><span>Shop the collection</span><?php sb_icon( 'arrow' ); ?></a>
-				<a class="btn btn--ghost magnetic" href="#bestsellers"><span>Best sellers</span></a>
-			</div>
-			<div class="sb-hero__ctrl" data-hero-in>
-				<button class="sb-round" type="button" data-hero-prev aria-label="Previous"><?php sb_icon( 'arrow-l' ); ?></button>
-				<button class="sb-round" type="button" data-hero-next aria-label="Next"><?php sb_icon( 'arrow' ); ?></button>
-				<span class="sb-hero__count"><b data-hero-cur>01</b><i></i><span><?php echo esc_html( sprintf( '%02d', count( $slides ) ) ); ?></span></span>
-				<span class="sb-hero__progress"><i data-hero-bar></i></span>
-			</div>
-		</div>
-
-		<div class="sb-hero__stage" data-stage>
-			<span class="sb-stage__orb" data-depth="8"></span>
-			<span class="sb-stage__ring sb-stage__ring--1"></span>
-			<span class="sb-stage__ring sb-stage__ring--2"></span>
-			<svg class="sb-stage__sprig sb-stage__sprig--l" data-depth="22"><use href="#b-sprig"/></svg>
-			<svg class="sb-stage__sprig sb-stage__sprig--r" data-depth="30"><use href="#b-sprig"/></svg>
-			<svg class="sb-stage__leaf sb-stage__leaf--1" data-depth="40"><use href="#b-leaf"/></svg>
-			<svg class="sb-stage__leaf sb-stage__leaf--2" data-depth="55"><use href="#b-leaf-d"/></svg>
-			<svg class="sb-stage__leaf sb-stage__leaf--3" data-depth="26"><use href="#b-leaf"/></svg>
-			<svg class="sb-stage__petal sb-stage__petal--1" data-depth="48"><use href="#b-petal"/></svg>
-			<svg class="sb-stage__petal sb-stage__petal--2" data-depth="34"><use href="#b-petal"/></svg>
-
-			<?php foreach ( $slides as $i => $s ) : ?>
-			<figure class="sb-slide<?php echo 0 === $i ? ' is-active' : ''; ?>" data-slide data-tint="<?php echo esc_attr( $s['tint'] ); ?>">
-				<img class="sb-slide__sat sb-slide__sat--a" data-depth="36" src="<?php echo esc_url( sb_asset( 'img/cut/' . $s['sats'][0] . '.webp' ) ); ?>" alt="" width="260" height="260">
-				<img class="sb-slide__sat sb-slide__sat--b" data-depth="46" src="<?php echo esc_url( sb_asset( 'img/cut/' . $s['sats'][1] . '.webp' ) ); ?>" alt="" width="200" height="260">
-				<img class="sb-slide__main" data-depth="18" src="<?php echo esc_url( sb_asset( 'img/cut/' . $s['art'] . '.webp' ) ); ?>" alt="<?php echo esc_attr( $s['name'] ); ?>" <?php echo 0 === $i ? 'fetchpriority="high"' : ''; ?>>
-				<span class="sb-slide__shadow"></span>
-				<figcaption class="sb-slide__card glass">
-					<span class="k"><?php echo esc_html( $s['kicker'] ); ?></span>
-					<b><?php echo esc_html( $s['name'] ); ?></b>
-					<span class="s"><?php echo esc_html( $s['sub'] ); ?><?php if ( $s['price'] ) { echo ' · ' . esc_html( sb_money( $s['price'] ) ); } ?></span>
-					<a href="<?php echo esc_url( $s['url'] ); ?>" class="go" aria-label="View <?php echo esc_attr( $s['name'] ); ?>"><?php sb_icon( 'arrow' ); ?></a>
-				</figcaption>
-			</figure>
-			<?php endforeach; ?>
-		</div>
-	</div>
-
-	<div class="container sb-hero__facts">
-		<div class="sb-fact glass" data-hero-in><?php sb_icon( 'leaf' ); ?><div><b>Eco-certified organic</b><span>Every formula, every ingredient.</span></div></div>
-		<div class="sb-fact glass" data-hero-in><?php sb_icon( 'flask' ); ?><div><b><span data-count="<?php echo (int) max( $total, 1 ); ?>">0</span>+ formulas</b><span>Crafted in small, mindful batches.</span></div></div>
-		<div class="sb-fact glass" data-hero-in><?php sb_icon( 'sparkle' ); ?><div><b><span data-count="<?php echo (int) max( count( $cats ), 1 ); ?>">0</span> collections</b><span>Skin, hair, lips, body &amp; kids.</span></div></div>
-	</div>
-	<a class="sb-scrollcue" href="#collections" aria-label="Scroll"><span></span></a>
-</section>
+<!-- ===================== HERO SCENE ===================== -->
+<?php get_template_part( 'template-parts/home-hero', null, array( 'slides' => $slides ) ); ?>
 
 <!-- ===================== MARQUEE ===================== -->
 <section class="sb-band" aria-hidden="true">
@@ -127,32 +68,8 @@ foreach ( $slides as $i => $s ) {
 	</div>
 </section>
 
-<!-- ===================== BEST SELLERS ===================== -->
-<?php
-$best = sb_products( array( 'limit' => 10, 'orderby' => 'popularity' ) );
-?>
-<section class="sb-section sb-best" id="bestsellers">
-	<div class="container">
-		<header class="sb-head sb-head--row">
-			<div>
-				<p class="eyebrow" data-reveal><span class="dot"></span>Best sellers</p>
-				<h2 class="sb-h2" data-split>Loved <em>by skin</em>,<br>chosen by you</h2>
-			</div>
-			<div class="sb-head__ctrl" data-reveal>
-				<button class="sb-round" type="button" data-rail-prev aria-label="Previous"><?php sb_icon( 'arrow-l' ); ?></button>
-				<button class="sb-round" type="button" data-rail-next aria-label="Next"><?php sb_icon( 'arrow' ); ?></button>
-			</div>
-		</header>
-	</div>
-	<div class="sb-rail" data-rail>
-		<ul class="sb-rail__track">
-			<?php foreach ( $best as $p ) : ?>
-				<li class="sb-rail__item"><?php get_template_part( 'template-parts/product-card', null, array( 'p' => $p ) ); ?></li>
-			<?php endforeach; ?>
-		</ul>
-	</div>
-	<div class="container"><div class="sb-rail__bar" aria-hidden="true"><i data-rail-bar></i></div></div>
-</section>
+<!-- ===================== BEST SELLERS (coverflow) ===================== -->
+<?php get_template_part( 'template-parts/home-picks', null, array( 'best' => sb_products( array( 'limit' => 9, 'orderby' => 'popularity' ) ) ) ); ?>
 
 <!-- ===================== PHILOSOPHY (scroll-scrubbed text) ===================== -->
 <section class="sb-section sb-philo" id="story">
@@ -170,61 +87,16 @@ $best = sb_products( array( 'limit' => 10, 'orderby' => 'popularity' ) );
 	</div>
 </section>
 
-<!-- ===================== SPOTLIGHT: GLOW SERUM ===================== -->
-<?php $glow = sb_product_by_slug( 'glow-serum-vitamin-c-hyaluronic-acid-15ml' ); ?>
-<section class="sb-section sb-spot">
-	<div class="container sb-spot__grid">
-		<div class="sb-spot__media" data-reveal="scale">
-			<div class="sb-spot__arch">
-				<?php if ( $glow ) : ?><img src="<?php echo esc_url( $glow['img_large'] ); ?>" alt="<?php echo esc_attr( sb_title( $glow['name'] ) ); ?>" loading="lazy" data-parallax-img><?php endif; ?>
-			</div>
-			<span class="sb-spot__badge"><svg class="ico"><use href="#i-sparkle"/></svg>Spotlight</span>
-			<svg class="sb-spot__leaf" data-parallax="-50" aria-hidden="true"><use href="#b-leaf"/></svg>
-			<svg class="sb-spot__leaf sb-spot__leaf--2" data-parallax="40" aria-hidden="true"><use href="#b-leaf-d"/></svg>
-		</div>
-		<div class="sb-spot__copy">
-			<p class="eyebrow" data-reveal><span class="dot"></span>Glow serum</p>
-			<h2 class="sb-h2" data-split>Five actives.<br><em>One</em> luminous finish.</h2>
-			<ul class="sb-benefits" data-stagger>
-				<li><b>Vitamin C</b><span>Hydrates and plumps up the skin.</span></li>
-				<li><b>Niacinamide</b><span>Reduces hyperpigmentation.</span></li>
-				<li><b>Hyaluronic acid</b><span>Improves skin firmness.</span></li>
-				<li><b>Pineapple ceramides</b><span>Reduce dark spots.</span></li>
-				<li><b>Vitamin B5</b><span>Maximises skin’s natural glow.</span></li>
-			</ul>
-			<div class="sb-spot__cta" data-reveal>
-				<a class="btn btn--primary magnetic" href="<?php echo esc_url( $glow ? $glow['url'] : sb_shop_url() ); ?>"><span>Discover the serum</span><?php sb_icon( 'arrow' ); ?></a>
-				<?php if ( $glow ) : ?><span class="sb-spot__price">from <?php echo esc_html( sb_money( $glow['price'] ) ); ?></span><?php endif; ?>
-			</div>
-		</div>
-	</div>
-</section>
+<!-- ===================== SPOTLIGHT ===================== -->
+<?php get_template_part( 'template-parts/home-spot', null, array( 'glow' => sb_product_by_slug( 'glow-serum-vitamin-c-hyaluronic-acid-15ml' ) ) ); ?>
 
-<!-- ===================== POWDERS (deep green) ===================== -->
+<!-- ===================== POWDERS ===================== -->
 <?php
 $powder_slugs = array( 'multani-mitti', 'sidr-powder', 'beetroot-powder', 'soulblush-bulgarian-rose-petals-powder', 'soulblush-russian-blue-clay', 'soulblush-moroccan-nila-powder' );
 $powders      = array();
-foreach ( $powder_slugs as $sl ) { $pp = sb_product_by_slug( $sl ); if ( $pp ) { $powders[] = $pp; } }
+foreach ( $powder_slugs as $sl ) { $pp = sb_product_by_slug( $sl ); if ( $pp ) { $pp['slug'] = $sl; $powders[] = $pp; } }
+get_template_part( 'template-parts/home-powders', null, array( 'powders' => $powders ) );
 ?>
-<?php if ( $powders ) : ?>
-<section class="sb-section sb-dark sb-powders">
-	<div class="sb-dark__leaves" aria-hidden="true"><svg><use href="#b-leaf"/></svg><svg><use href="#b-leaf"/></svg><svg><use href="#b-leaf"/></svg></div>
-	<div class="container">
-		<header class="sb-head sb-head--row">
-			<div>
-				<p class="eyebrow eyebrow--light" data-reveal><span class="dot"></span>From the earth</p>
-				<h2 class="sb-h2" data-split>Pure powders &amp; <em>clays</em></h2>
-			</div>
-			<a class="btn btn--cream magnetic" href="<?php echo esc_url( add_query_arg( 'product_cat', 'skincare', sb_shop_url() ) ); ?>" data-reveal><span>See all skincare</span><?php sb_icon( 'arrow' ); ?></a>
-		</header>
-		<div class="sb-powders__grid" data-stagger>
-			<?php foreach ( $powders as $p ) : ?>
-				<?php get_template_part( 'template-parts/product-card', null, array( 'p' => $p ) ); ?>
-			<?php endforeach; ?>
-		</div>
-	</div>
-</section>
-<?php endif; ?>
 
 <!-- ===================== DUO BANNERS ===================== -->
 <?php
