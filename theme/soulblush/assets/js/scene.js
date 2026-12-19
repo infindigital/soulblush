@@ -177,6 +177,9 @@
 			if (m && v) m.addEventListener('click', function (e) { e.stopPropagation(); v.muted = !v.muted; m.classList.toggle('is-on', !v.muted); });
 		});
 		dots.forEach(function (dt, i) { dt.addEventListener('click', function () { items[i].click(); }); });
+		var pv = $('[data-vr-prev]', root), nx = $('[data-vr-next]', root);
+		if (pv) pv.addEventListener('click', function () { items[(centerIdx + items.length - 1) % items.length].click(); });
+		if (nx) nx.addEventListener('click', function () { items[(centerIdx + 1) % items.length].click(); });
 		// start on the first card (the real video)
 		var mi = 0;
 		function centre() { tr.scrollLeft = items[mi].offsetLeft + items[mi].offsetWidth / 2 - tr.clientWidth / 2; update(); }

@@ -8,10 +8,12 @@ if ( ! $reviews ) { return; }
 <section class="sb-section sb-vr" data-vr>
 	<div class="container">
 		<header class="sb-head sb-head--center">
-			<p class="eyebrow eyebrow--center" data-reveal><span class="dot"></span>Watch &amp; shop</p>
-			<h2 class="sb-h2" data-split>Video <em>reviews</em></h2>
+						<h2 class="sb-h2" data-split>Reviews from our <em>community</em></h2>
 		</header>
 	</div>
+	<div class="sb-vr__wrap">
+	<button class="sb-vr__arrow sb-vr__arrow--p" type="button" data-vr-prev aria-label="Previous"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+	<button class="sb-vr__arrow sb-vr__arrow--n" type="button" data-vr-next aria-label="Next"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
 	<div class="sb-vr__track" data-vr-track>
 		<?php foreach ( $reviews as $r ) : $p = $r['product']; $title = sb_title( $p['name'] ); $poster = ! empty( $r['poster'] ) ? $r['poster'] : $p['img_large']; ?>
 		<figure class="sb-vr__item" data-vr-item>
@@ -29,6 +31,7 @@ if ( ! $reviews ) { return; }
 			</a>
 		</figure>
 		<?php endforeach; ?>
+	</div>
 	</div>
 	<div class="sb-vr__dots" data-vr-dots aria-hidden="true"><?php foreach ( $reviews as $r ) : ?><i></i><?php endforeach; ?></div>
 </section>
