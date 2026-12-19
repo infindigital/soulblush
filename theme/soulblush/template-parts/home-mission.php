@@ -8,10 +8,6 @@ if ( ! $best ) { return; }
 	<div class="container">
 		<div class="sb-mis__top">
 			<h2 class="sb-mis__label" data-mis>Best sellers</h2>
-			<div class="sb-mis__copy" data-mis>
-				<p>Effective, gentle skincare rooted in nature &mdash; the Soul Blush favourites our community comes back to, every day.</p>
-				<a class="sb-mis__btn" href="<?php echo esc_url( sb_shop_url() ); ?>">View all <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-			</div>
 		</div>
 		<div class="sb-mis__cards">
 			<?php foreach ( $best as $p ) : ?>
