@@ -27,16 +27,16 @@ foreach ( $slides as $i => $s ) {
 /* ---- video reviews: add an mp4 URL (WordPress media library) as 'video' to play real review videos ---- */
 $review_defs = array(
 	array( 'slug' => 'natural-sunscreen-with-spf-50-60gm', 'video' => sb_asset( 'video/review-1.mp4' ), 'poster' => sb_asset( 'video/review-1.jpg' ) ),
-	array( 'slug' => 'colrem-blush-liquid-lipstick', 'video' => '' ),
-	array( 'slug' => 'soulblush-pure-glow-rice-skin-tint-bbcc-cream-35gm', 'video' => '' ),
-	array( 'slug' => 'soulblush-goatmilk-cleansing-milk', 'video' => '' ),
-	array( 'slug' => 'soulblush-pure-organic-aloevera-gel-for-skin-and-hair', 'video' => '' ),
-	array( 'slug' => 'soulblush-pearl-milk-of-roses-moisturizer-60gm', 'video' => '' ),
-	array( 'slug' => 'soulblush-juinor-care-saffy-and-soft-face-wash-120ml-2', 'video' => '' ),
-	array( 'slug' => 'colrem-blush-liquid-lipstick-2', 'video' => '' ),
+	array( 'slug' => 'colrem-blush-liquid-lipstick', 'video' => '', 'embed' => 'Dgp3IJ2yucP' ),
+	array( 'slug' => 'soulblush-pure-glow-rice-skin-tint-bbcc-cream-35gm', 'video' => '', 'embed' => 'DgABTEGOBg_' ),
+	array( 'slug' => 'soulblush-goatmilk-cleansing-milk', 'video' => '', 'embed' => 'Db55NmUuzov' ),
+	array( 'slug' => 'soulblush-pure-organic-aloevera-gel-for-skin-and-hair', 'video' => '', 'embed' => 'Dbm-j7Sz1Lk' ),
+	array( 'slug' => 'soulblush-pearl-milk-of-roses-moisturizer-60gm', 'video' => '', 'embed' => 'Da-tsNXovQx' ),
+	array( 'slug' => 'soulblush-juinor-care-saffy-and-soft-face-wash-120ml-2', 'video' => '', 'embed' => 'DaSAMW5M8rX' ),
+	array( 'slug' => 'colrem-blush-liquid-lipstick-2', 'video' => '', 'embed' => 'DZNE-ZEMhlW' ),
 );
 $reviews = array();
-foreach ( $review_defs as $rd ) { $rp = sb_product_by_slug( $rd['slug'] ); if ( $rp ) { $reviews[] = array( 'product' => $rp, 'video' => $rd['video'], 'poster' => isset( $rd['poster'] ) ? $rd['poster'] : '' ); } }
+foreach ( $review_defs as $rd ) { $rp = sb_product_by_slug( $rd['slug'] ); if ( $rp ) { $reviews[] = array( 'product' => $rp, 'video' => $rd['video'], 'poster' => isset( $rd['poster'] ) ? $rd['poster'] : '', 'embed' => isset( $rd['embed'] ) ? $rd['embed'] : '' ); } }
 ?>
 
 <!-- ===================== HERO SCENE ===================== -->

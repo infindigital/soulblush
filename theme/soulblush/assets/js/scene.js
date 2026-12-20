@@ -193,6 +193,7 @@
 				centerIdx = best;
 				items.forEach(function (it, i) {
 					it.classList.toggle('is-center', i === best);
+					var ef = $('[data-vr-embed]', it); if (ef && i === best && !ef.getAttribute('src')) { ef.addEventListener('load', function () { ef.classList.add('is-loaded'); }); ef.src = ef.getAttribute('data-vr-embed'); }
 					var v = $('video', it); if (v) { if (i === best) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else { v.pause(); } }
 				});
 				dots.forEach(function (dt, i) { dt.classList.toggle('is-on', i === best); });

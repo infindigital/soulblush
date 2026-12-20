@@ -21,6 +21,9 @@ if ( ! $reviews ) { return; }
 				<?php if ( ! empty( $r['video'] ) ) : ?>
 					<video src="<?php echo esc_url( $r['video'] ); ?>" poster="<?php echo esc_url( $poster ); ?>" muted loop playsinline preload="none" data-vr-video></video>
 					<button class="sb-vr__mute" type="button" data-vr-mute aria-label="Toggle sound"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="x" d="m17 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+				<?php elseif ( ! empty( $r['embed'] ) ) : ?>
+					<img src="<?php echo esc_url( $poster ); ?>" alt="<?php echo esc_attr( $title ); ?>" loading="lazy" draggable="false">
+					<iframe class="sb-vr__embed" data-vr-embed="https://www.instagram.com/reel/<?php echo esc_attr( $r['embed'] ); ?>/embed/" title="<?php echo esc_attr( $title ); ?> review on Instagram" allowfullscreen allow="autoplay; encrypted-media; fullscreen" scrolling="no" frameborder="0"></iframe>
 				<?php else : ?>
 					<img src="<?php echo esc_url( $poster ); ?>" alt="<?php echo esc_attr( $title ); ?>" loading="lazy" draggable="false">
 				<?php endif; ?>
