@@ -104,9 +104,6 @@ foreach ( $review_defs as $rd ) { $rp = sb_product_by_slug( $rd['slug'] ); if ( 
 	</div>
 </section>
 
-<!-- ===================== SPOTLIGHT ===================== -->
-<?php get_template_part( 'template-parts/home-spot', null, array( 'glow' => sb_product_by_slug( 'glow-serum-vitamin-c-hyaluronic-acid-15ml' ) ) ); ?>
-
 <!-- ===================== POWDERS ===================== -->
 <?php
 $powder_slugs = array( 'multani-mitti', 'sidr-powder', 'beetroot-powder', 'soulblush-bulgarian-rose-petals-powder', 'soulblush-russian-blue-clay', 'soulblush-moroccan-nila-powder' );
