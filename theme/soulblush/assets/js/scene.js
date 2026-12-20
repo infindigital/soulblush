@@ -87,27 +87,28 @@
 	/* ---------------------------------------------------------------- */
 	/* ---------------------------------------------------------------- */
 	/* HERO: full-width banner slider                                    */
-	function initBotHero() {
-		var root = $('[data-bh]'); if (!root) return;
-		var chars = $$('[data-bh-ch]', root), plant = $('[data-bh-plant]', root), fades = $$('[data-bh-fade]', root), bgs = $$('[data-bh-bg]', root);
+	function initSceneHero() {
+		var root = $('[data-sh]'); if (!root) return;
+		var zoom = $('[data-sh-zoom]', root), pills = $$('[data-sh-pill]', root), lns = $$('[data-sh-ln]', root), fades = $$('[data-sh-fade]', root), panel = $('[data-sh-panel]', root), copy = $('.sb-sh__copy', root);
 		if (!w.gsap || reduce) return;
-		gsap.set(chars, { yPercent: 115 }); gsap.set(plant, { y: 160, opacity: 0, scale: .92, rotate: -4 }); gsap.set(fades, { y: 18, opacity: 0 });
+		gsap.set(lns, { yPercent: 110 }); gsap.set(fades, { y: 20, opacity: 0 }); gsap.set(panel, { y: 40, opacity: 0 }); gsap.set(pills, { scale: .6, y: 14, opacity: 0 }); gsap.set(zoom, { scale: 1.18, opacity: 0 });
 		function intro() {
 			var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-			tl.to(chars, { yPercent: 0, duration: 1.4, stagger: .06 }, 0)
-			  .to(plant, { y: 0, opacity: 1, scale: 1, rotate: 0, duration: 1.8 }, .25)
-			  .to(fades, { y: 0, opacity: 1, duration: .9, stagger: .1, clearProps: 'transform,opacity' }, .9)
-			  .add(function () {
-				gsap.to(plant, { yPercent: -2.2, rotate: 1.2, duration: 5, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-			  }, 2);
+			tl.to(zoom, { scale: 1, opacity: 1, duration: 2.2 }, 0)
+			  .to(lns, { yPercent: 0, duration: 1.3, stagger: .12 }, .35)
+			  .to(fades, { y: 0, opacity: 1, duration: .9, stagger: .12, clearProps: 'transform,opacity' }, .8)
+			  .to(panel, { y: 0, opacity: 1, duration: 1 }, 1.2)
+			  .to(pills, { scale: 1, y: 0, opacity: 1, duration: .8, stagger: .14, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, 1.3);
 		}
 		if (w.SBRevealed) intro(); else { w.addEventListener('sb:reveal', intro, { once: true }); setTimeout(intro, 6000); }
 		if (!coarse) {
-			var px = gsap.quickTo(plant, 'x', { duration: 1.2, ease: 'power3.out' });
-			root.addEventListener('mousemove', function (e) { var r = root.getBoundingClientRect(); px(((e.clientX - r.left) / r.width - .5) * -34); });
-			bgs.forEach(function (b, i) { var bx = gsap.quickTo(b, 'x', { duration: 1.6, ease: 'power3.out' }); root.addEventListener('mousemove', function (e) { var r = root.getBoundingClientRect(); bx(((e.clientX - r.left) / r.width - .5) * (i ? -50 : 50)); }); });
+			var qx = gsap.quickTo(zoom, 'x', { duration: 1.4, ease: 'power3.out' }), qy = gsap.quickTo(zoom, 'y', { duration: 1.4, ease: 'power3.out' });
+			root.addEventListener('mousemove', function (e) { var r = root.getBoundingClientRect(); qx(((e.clientX - r.left) / r.width - .5) * -26); qy(((e.clientY - r.top) / r.height - .5) * -16); });
 		}
-		if (ST) bgs.forEach(function (b, i) { gsap.to(b, { y: i ? -120 : 140, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true } }); });
+		if (ST) {
+			gsap.to(copy, { y: -60, opacity: 0, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: '70% top', scrub: true } });
+			gsap.to(panel, { y: 30, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true } });
+		}
 	}
 
 	/* ---------------------------------------------------------------- */
@@ -210,15 +211,6 @@
 		if (ST && !reduce) gsap.from(items, { y: 70, opacity: 0, duration: 1, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: tr, start: 'top 88%', once: true }, clearProps: 'transform,opacity' });
 	}
 
-	function initIngredients() {
-		var root = $('[data-ing2]'); if (!root || !ST || reduce) return;
-		var pills = $$('[data-ing2-pill]', root), panel = $('[data-ing2-panel]', root), img = $('[data-ing2-img]', root), media = $('[data-ing2-media]', root);
-		gsap.fromTo(img, { scale: 1.14 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom 40%', scrub: true } });
-		var tl = gsap.timeline({ scrollTrigger: { trigger: media, start: 'top 65%', once: true } });
-		tl.from(panel, { x: -60, opacity: 0, duration: .9, ease: 'expo.out' })
-		  .from(pills, { scale: .6, y: 16, opacity: 0, duration: .7, stagger: .14, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, .3);
-	}
-
 	/* ---------------------------------------------------------------- */
 	/* Static floating layers (spotlight + powders)                      */
 	/* ---------------------------------------------------------------- */
@@ -275,6 +267,6 @@
 		if (ST && !reduce) gsap.from($$('.sb-pwstrip__item', pw), { y: 50, opacity: 0, duration: .9, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: $('.sb-pwstrip', pw), start: 'top 90%', once: true }, clearProps: 'opacity,y' });
 	}
 
-	function boot() { initBotHero(); initBanner(); initPicks(); initReviews(); initIngredients(); initSpot(); initPowders(); if (ST) ST.refresh(); }
+	function boot() { initSceneHero(); initBanner(); initPicks(); initReviews(); initSpot(); initPowders(); if (ST) ST.refresh(); }
 	if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
 })(window, document);
