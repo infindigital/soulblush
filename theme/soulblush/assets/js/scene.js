@@ -176,7 +176,11 @@
 	/* ---------------------------------------------------------------- */
 	function initReviews() {
 		var root = $('[data-vr]'); if (!root) return;
-		var tr = $('[data-vr-track]', root), items = $$('[data-vr-item]', root), dots = $$('[data-vr-dots] i', root), centerIdx = -1;
+		var tr = $('[data-vr-track]', root);
+		/* rotate the last two cards to the front so card 1 sits in the middle with neighbours on both sides */
+		var rot = $$('[data-vr-item]', root);
+		if (rot.length > 4) { tr.insertBefore(rot[rot.length - 1], tr.firstChild); tr.insertBefore(rot[rot.length - 2], tr.firstChild); }
+		var items = $$('[data-vr-item]', root), dots = $$('[data-vr-dots] i', root), centerIdx = -1;
 		if (!items.length) return;
 		function update() {
 			var mid = tr.scrollLeft + tr.clientWidth / 2, best = 0, bd = 1e9;
@@ -205,7 +209,7 @@
 		if (pv) pv.addEventListener('click', function () { items[(centerIdx + items.length - 1) % items.length].click(); });
 		if (nx) nx.addEventListener('click', function () { items[(centerIdx + 1) % items.length].click(); });
 		// start on the first card (the real video)
-		var mi = 0;
+		var mi = items.length > 4 ? 2 : 0;
 		function centre() { tr.scrollLeft = items[mi].offsetLeft + items[mi].offsetWidth / 2 - tr.clientWidth / 2; update(); }
 		centre(); w.addEventListener('load', centre);
 		if (ST && !reduce) gsap.from(items, { y: 70, opacity: 0, duration: 1, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: tr, start: 'top 88%', once: true }, clearProps: 'transform,opacity' });
