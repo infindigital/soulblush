@@ -10,7 +10,4 @@ $shop    = sb_shop_url();
 			<a class="sb-pill<?php echo $current === $c['slug'] ? ' is-active' : ''; ?>" href="<?php echo esc_url( $c['url'] ); ?>" data-cat="<?php echo esc_attr( $c['slug'] ); ?>"><?php echo esc_html( $c['name'] ); ?> <sup><?php echo (int) $c['count']; ?></sup></a>
 		<?php endforeach; ?>
 	</div>
-	<div class="sb-filters__tools">
-		<?php if ( function_exists( 'woocommerce_catalog_ordering' ) ) { woocommerce_catalog_ordering(); } ?>
-	</div>
 </div>

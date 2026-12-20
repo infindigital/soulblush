@@ -41,6 +41,7 @@ add_action( 'woocommerce_before_shop_loop', function () {
 	get_template_part( 'template-parts/shop-filters' );
 }, 5 );
 remove_action( 'woocommerce_before_shop_loop', 'woocommerce_result_count', 20 );
+remove_action( 'woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30 );
 
 // Breadcrumb above the single product.
 add_action( 'woocommerce_before_single_product', 'woocommerce_breadcrumb', 5 );
