@@ -35,7 +35,6 @@
 	<div class="sb-header__bar">
 		<a class="sb-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php bloginfo( 'name' ); ?>">
 			<img src="<?php echo esc_url( sb_asset( 'img/logo-badge.png' ) ); ?>" alt="" width="46" height="46">
-			<span class="sb-brand__word">Soul<b>Blush</b></span>
 		</a>
 
 		<nav class="sb-nav" aria-label="<?php esc_attr_e( 'Primary', 'soulblush' ); ?>">
