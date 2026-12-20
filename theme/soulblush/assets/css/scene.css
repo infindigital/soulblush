@@ -207,7 +207,7 @@
 
 /* Serum scene hero */
 .sb-sh { --H: max(620px, calc(100svh - var(--topbar, 38px))); position: relative; overflow: hidden; height: var(--H); background: #dcdddc; isolation: isolate; }
-.sb-sh__zoom { position: absolute; left: 50%; top: calc(var(--H) * .07); --zw: max(100vw, calc(var(--H) * 1.95)); width: var(--zw); margin-left: calc(var(--zw) * -.52); aspect-ratio: 16 / 9; transform-origin: 52% 45%; will-change: transform; }
+.sb-sh__zoom { position: absolute; left: 50%; top: calc(var(--H) * .07); --zw: max(106vw, calc(var(--H) * 1.95)); -webkit-mask-image: linear-gradient(180deg, transparent, #000 9%); mask-image: linear-gradient(180deg, transparent, #000 9%); width: var(--zw); margin-left: calc(var(--zw) * -.52); aspect-ratio: 16 / 9; transform-origin: 52% 45%; will-change: transform; }
 .sb-sh__img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .sb-sh__badge { position: absolute; left: 51.9%; top: 46%; width: 8.2%; translate: -50% -50%; border-radius: 50%; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25)); }
 .sb-sh__drop { position: absolute; left: 66.2%; top: 33.4%; width: .65%; aspect-ratio: 9 / 13; margin-left: -.3%; border-radius: 50% 50% 55% 55% / 35% 35% 65% 65%; background: radial-gradient(circle at 35% 30%, #fff, rgba(255, 255, 255, .55) 45%, rgba(190, 215, 205, .5)); box-shadow: 0 1px 4px rgba(28, 71, 42, .25); opacity: 0; animation: shdrop 3.6s cubic-bezier(.55, 0, 1, .6) infinite; }

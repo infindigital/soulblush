@@ -11,7 +11,7 @@ $pills = array(
 	array( 'Deep hydration', 60, 15, 0 ),
 	array( 'Brightens dullness', 74, 22, 1 ),
 	array( 'Calms & soothes', 76, 43, 0 ),
-	array( 'Restores the skin barrier', 63, 60, 1 ),
+	array( 'Restores the skin barrier', 72, 57, 1 ),
 	array( 'Smooths & softens', 80, 66, 0 ),
 	array( '100% eco-certified', 84, 74, 0 ),
 );
