@@ -11,13 +11,6 @@
 
 <a class="skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'soulblush' ); ?></a>
 
-<!-- Intro loader -->
-<div class="sb-loader" aria-hidden="true">
-	<div class="sb-loader__inner">
-		<img class="sb-loader__badge" src="<?php echo esc_url( sb_asset( 'img/logo-badge.png' ) ); ?>" alt="" width="132" height="132">
-		<span class="sb-loader__bar"><i></i></span>
-	</div>
-</div>
 <!-- Page transition curtain -->
 <div class="sb-curtain" aria-hidden="true"><svg class="sb-curtain__leaf"><use href="#b-leaf"/></svg></div>
 <!-- Custom cursor (desktop, pointer:fine) -->
