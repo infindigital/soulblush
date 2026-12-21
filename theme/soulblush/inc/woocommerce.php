@@ -81,6 +81,19 @@ add_filter( 'body_class', function ( $c ) {
 
 /* ---- About Us page: always use the About template, and create the page if it is missing ---- */
 add_filter( 'template_include', function ( $tpl ) {
+	// No Contact page exists yet: serve the Contact design at /contact-us/ anyway.
+	if ( is_404() ) {
+		$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore
+		$base = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+		if ( $base && 0 === strpos( $path, $base ) ) { $path = trim( substr( $path, strlen( $base ) ), '/' ); }
+		$file = get_template_directory() . '/page-contact-us.php';
+		if ( in_array( $path, array( 'contact-us', 'contact' ), true ) && file_exists( $file ) ) {
+			global $wp_query;
+			$wp_query->is_404 = false;
+			status_header( 200 );
+			return $file;
+		}
+	}
 	if ( is_page() ) {
 		$slug = get_post_field( 'post_name', get_queried_object_id() );
 		$contact = get_template_directory() . '/page-contact-us.php';
@@ -147,7 +160,7 @@ add_action( 'admin_post_sb_contact', 'sb_handle_contact' );
 /* ---- Customizer: booking button link ---- */
 add_action( 'customize_register', function ( $wp ) {
 	$wp->add_section( 'sb_booking', array( 'title' => __( 'Booking button', 'soulblush' ), 'priority' => 30, 'description' => __( 'The "Book an appointment" button in the header and on the Contact page. Leave the link empty to hide the button.', 'soulblush' ) ) );
-	$wp->add_setting( 'sb_book_url', array( 'default' => home_url( '/contact-us/' ), 'sanitize_callback' => 'esc_url_raw' ) );
+	$wp->add_setting( 'sb_book_url', array( 'default' => home_url( '/book-appointment/' ), 'sanitize_callback' => 'esc_url_raw' ) );
 	$wp->add_control( 'sb_book_url', array( 'section' => 'sb_booking', 'label' => __( 'Booking link (URL)', 'soulblush' ), 'type' => 'url' ) );
 	$wp->add_setting( 'sb_book_label', array( 'default' => 'Book an appointment', 'sanitize_callback' => 'sanitize_text_field' ) );
 	$wp->add_control( 'sb_book_label', array( 'section' => 'sb_booking', 'label' => __( 'Button text', 'soulblush' ), 'type' => 'text' ) );
