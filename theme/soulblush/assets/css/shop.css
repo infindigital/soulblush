@@ -219,3 +219,7 @@ form.checkout h3 { font-family: var(--ff-display); font-weight: 400; font-size: 
 /* search results / archive spacing */
 .search-results .sb-shop-wrap, .woocommerce-page:not(.single-product) .sb-main > .sb-shop-wrap { padding-top: 20px; }
 .woocommerce-page.woocommerce-cart .sb-main, .woocommerce-page.woocommerce-checkout .sb-main { padding-bottom: 80px; }
+
+/* Safety: product photo must never stay hidden */
+.single-product .woocommerce-product-gallery, .single-product .woocommerce-product-gallery__wrapper, .single-product .woocommerce-product-gallery__image { opacity: 1 !important; visibility: visible !important; }
+.single-product .woocommerce-product-gallery__image img { opacity: 1 !important; }

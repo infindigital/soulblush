@@ -153,7 +153,7 @@
 			gsap.set('ul.products > li', { opacity: 0 });
 		}
 		// Single product / cart / checkout / account.
-		var singles = '.woocommerce-product-gallery, .summary.entry-summary > *, .woocommerce-tabs, .cart_totals, .woocommerce-cart-form, form.checkout > *, .woocommerce-MyAccount-navigation, .woocommerce-MyAccount-content';
+		var singles = '.summary.entry-summary > *, .woocommerce-tabs, .cart_totals, .woocommerce-cart-form, form.checkout > *, .woocommerce-MyAccount-navigation, .woocommerce-MyAccount-content';
 		$$(singles).forEach(function (el, i) {
 			gsap.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, delay: Math.min(i * 0.05, .4), clearProps: 'opacity,transform', scrollTrigger: { trigger: el, start: 'top 94%', once: true } });
 		});
