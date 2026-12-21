@@ -15,19 +15,9 @@ $faqs   = array(
 	array( 'Are your skincare products available in physical stores, or is online purchase the only option?', 'Absolutely! You can find our premium skincare products both online and in carefully selected physical stores. Use our website\'s store locator for in-store availability near you. Any questions? Feel free to reach out to our dedicated customer support team. Achieve your skincare goals with ease, whether you\'re browsing online or in person. Happy pampering!' ),
 	array( 'How long does it take to see results from skincare products?', 'Results vary based on individual factors and product specifics. Some notice improvements within weeks, while others may take longer. Consistency is key for the best outcome.' ),
 );
-$hp = function_exists( 'sb_product_by_slug' ) ? sb_product_by_slug( 'soulblush-goatmilk-cleansing-milk' ) : null;
 $chev = '<svg class="ct-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 ?>
 <main class="ct">
-	<section class="ab-hero ct-hero">
-		<?php if ( $hp && ! empty( $hp['img_large'] ) ) : ?><img class="ab-hero__img" src="<?php echo esc_url( $hp['img_large'] ); ?>" alt="" fetchpriority="high"><?php endif; ?>
-		<h1 class="ab-hero__word" aria-label="Contact Us"><span data-ab-word>Contact</span></h1>
-	</section>
-	<section class="ct-head container" data-reveal>
-		<span class="ct-eyebrow">Get in touch</span>
-		<h2 class="ct-title">We would love to <em>hear from you</em></h2>
-	</section>
-
 	<section class="ct-info">
 		<div class="container ct-info__grid">
 			<div class="ct-info__item">
