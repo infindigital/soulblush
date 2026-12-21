@@ -28,7 +28,7 @@ function wp_unslash( $s ) { return $s; }
 function html_entity_decode_wp( $s ) { return html_entity_decode( $s ); }
 
 /* ---------- URLs ---------- */
-function home_url( $p = '/' ) { if ( '/' === $p ) { return 'index.html'; } if ( 'about-us' === trim( $p, '/' ) ) { return 'about-us.html'; } return '#' . trim( $p, '/' ); }
+function home_url( $p = '/' ) { if ( '/' === $p ) { return 'index.html'; } if ( 'about-us' === trim( $p, '/' ) ) { return 'about-us.html'; } if ( 'contact-us' === trim( $p, '/' ) ) { return 'contact-us.html'; } return '#' . trim( $p, '/' ); }
 function get_template_directory() { return $GLOBALS['sb_theme_dir']; }
 function get_template_directory_uri() { return '../theme/soulblush'; }
 function add_query_arg( $k, $v = null, $url = null ) {
@@ -64,7 +64,7 @@ function wp_head() {
 	}
 	echo '<meta name="theme-color" content="#1c472a">' . "\n";
 	echo '<link rel="icon" href="' . $u . '/img/favicon.png" type="image/png">' . "\n";
-	foreach ( array( 'base', 'home', 'scene', 'shop', 'about' ) as $c ) { echo '<link rel="stylesheet" href="' . $u . '/css/' . $c . '.css">' . "\n"; }
+	foreach ( array( 'base', 'home', 'scene', 'shop', 'about', 'contact' ) as $c ) { echo '<link rel="stylesheet" href="' . $u . '/css/' . $c . '.css">' . "\n"; }
 	echo '<title>' . esc_html( $GLOBALS['sb_title'] ?? 'Soul Blush — Get your natural skin in a natural way' ) . '</title>' . "\n";
 	echo '<meta name="description" content="Natural skincare, hair, lip and body care made with eco-certified organic ingredients — crafted in Mangaluru.">' . "\n";
 }
@@ -157,3 +157,6 @@ function sb_render( $file, $title, $body_class, callable $content ) {
 }
 
 if ( ! function_exists( 'wp_list_pluck' ) ) { function wp_list_pluck( $list, $field ) { return array_map( function ( $r ) use ( $field ) { return $r[ $field ]; }, $list ); } }
+
+if ( ! function_exists( 'admin_url' ) ) { function admin_url( $p = '' ) { return '#'; } }
+if ( ! function_exists( 'wp_nonce_field' ) ) { function wp_nonce_field() {} }

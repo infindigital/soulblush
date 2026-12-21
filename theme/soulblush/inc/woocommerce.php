@@ -83,6 +83,10 @@ add_filter( 'body_class', function ( $c ) {
 add_filter( 'template_include', function ( $tpl ) {
 	if ( is_page() ) {
 		$slug = get_post_field( 'post_name', get_queried_object_id() );
+		$contact = get_template_directory() . '/page-contact-us.php';
+		if ( in_array( $slug, array( 'contact-us', 'contact', 'contactus' ), true ) && file_exists( $contact ) ) {
+			return $contact;
+		}
 		if ( in_array( $slug, array( 'about-us', 'about', 'about-soul-blush', 'about-soulblush', 'aboutus' ), true ) ) {
 			$about = get_template_directory() . '/page-about-us.php';
 			if ( file_exists( $about ) ) {
@@ -94,10 +98,13 @@ add_filter( 'template_include', function ( $tpl ) {
 }, 99 );
 
 add_action( 'init', function () {
-	if ( get_option( 'sb_about_page_checked' ) ) {
+	if ( get_option( 'sb_pages_checked_v2' ) ) {
 		return;
 	}
-	update_option( 'sb_about_page_checked', 1 );
+	update_option( 'sb_pages_checked_v2', 1 );
+	if ( ! get_page_by_path( 'contact-us' ) && ! get_page_by_path( 'contact' ) ) {
+		wp_insert_post( array( 'post_title' => 'Contact Us', 'post_name' => 'contact-us', 'post_status' => 'publish', 'post_type' => 'page' ) );
+	}
 	$existing = get_page_by_path( 'about-us' );
 	if ( ! $existing ) {
 		wp_insert_post( array(
@@ -111,3 +118,28 @@ add_action( 'init', function () {
 	}
 	flush_rewrite_rules( false );
 } );
+
+/* ---- Contact form handler ---- */
+function sb_handle_contact() {
+	$back = wp_get_referer() ? remove_query_arg( 'sb_contact', wp_get_referer() ) : home_url( '/' );
+	if ( ! isset( $_POST['sb_contact_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['sb_contact_nonce'] ) ), 'sb_contact' ) || ! empty( $_POST['sb_website'] ) ) {
+		wp_safe_redirect( add_query_arg( 'sb_contact', 'error', $back ) );
+		exit;
+	}
+	$name  = sanitize_text_field( wp_unslash( $_POST['sb_name'] ?? '' ) );
+	$email = sanitize_email( wp_unslash( $_POST['sb_email'] ?? '' ) );
+	$phone = sanitize_text_field( wp_unslash( $_POST['sb_phone'] ?? '' ) );
+	$comp  = sanitize_text_field( wp_unslash( $_POST['sb_company'] ?? '' ) );
+	$msg   = sanitize_textarea_field( wp_unslash( $_POST['sb_message'] ?? '' ) );
+	if ( ! $name || ! is_email( $email ) || ! $msg ) {
+		wp_safe_redirect( add_query_arg( 'sb_contact', 'error', $back ) );
+		exit;
+	}
+	$to   = apply_filters( 'sb_contact_recipient', 'soulblush77@gmail.com' );
+	$body = "Name: $name\nEmail: $email\nPhone: $phone\nCompany: $comp\n\n$msg";
+	$ok   = wp_mail( $to, 'Soul Blush website enquiry from ' . $name, $body, array( 'Reply-To: ' . $name . ' <' . $email . '>' ) );
+	wp_safe_redirect( add_query_arg( 'sb_contact', $ok ? 'sent' : 'error', $back ) );
+	exit;
+}
+add_action( 'admin_post_nopriv_sb_contact', 'sb_handle_contact' );
+add_action( 'admin_post_sb_contact', 'sb_handle_contact' );

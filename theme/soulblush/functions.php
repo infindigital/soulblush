@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'SB_VERSION', '1.1.2' );
+define( 'SB_VERSION', '1.1.3' );
 
 require_once get_template_directory() . '/inc/helpers.php';
 require_once get_template_directory() . '/inc/woocommerce.php';
@@ -36,6 +36,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'soulblush-scene', $uri . '/css/scene.css', array( 'soulblush-home' ), $v );
 	wp_enqueue_style( 'soulblush-shop', $uri . '/css/shop.css', array( 'soulblush-base' ), $v );
 	wp_enqueue_style( 'soulblush-about', $uri . '/css/about.css', array( 'soulblush-base' ), $v );
+	wp_enqueue_style( 'soulblush-contact', $uri . '/css/contact.css', array( 'soulblush-base' ), $v );
 
 	wp_enqueue_script( 'gsap', $uri . '/js/vendor/gsap.min.js', array(), '3.15.1', true );
 	wp_enqueue_script( 'gsap-scrolltrigger', $uri . '/js/vendor/ScrollTrigger.min.js', array( 'gsap' ), '3.15.1', true );
