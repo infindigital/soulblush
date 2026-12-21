@@ -28,10 +28,6 @@ if ( ! $reviews ) { return; }
 					<img src="<?php echo esc_url( $poster ); ?>" alt="<?php echo esc_attr( $title ); ?>" loading="lazy" draggable="false">
 				<?php endif; ?>
 			</div>
-			<a class="sb-vr__prod" href="<?php echo esc_url( $p['url'] ); ?>">
-				<img src="<?php echo esc_url( $p['img'] ); ?>" alt="" loading="lazy">
-				<span><small><?php echo esc_html( $p['cat'] ); ?></small><b><?php echo esc_html( $title ); ?></b><i><?php echo wp_kses_post( $p['price_html'] ); ?></i></span>
-			</a>
 		</figure>
 		<?php endforeach; ?>
 	</div>
