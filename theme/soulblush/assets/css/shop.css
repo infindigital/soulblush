@@ -91,6 +91,8 @@ ul.products li.is-hidden { display: none; }
 .single-product .sb-crumb-line { margin-bottom: 26px; }
 
 .woocommerce-product-gallery { position: relative; width: 100%; }
+/* WooCommerce ships the gallery with inline opacity:0 until its slider script runs — never leave the photo hidden. */
+.woocommerce-product-gallery.woocommerce-product-gallery--without-images, .woocommerce-product-gallery:not(.is-anim) { opacity: 1 !important; }
 .woocommerce-product-gallery__wrapper { margin: 0; }
 .woocommerce-product-gallery__image { border-radius: var(--r-xl); overflow: hidden; background: var(--sage); box-shadow: var(--shadow-md); }
 .woocommerce-product-gallery__image a { display: block; }
