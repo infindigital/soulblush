@@ -28,7 +28,7 @@ function wp_unslash( $s ) { return $s; }
 function html_entity_decode_wp( $s ) { return html_entity_decode( $s ); }
 
 /* ---------- URLs ---------- */
-function home_url( $p = '/' ) { return '/' === $p ? 'index.html' : '#' . trim( $p, '/' ); }
+function home_url( $p = '/' ) { if ( '/' === $p ) { return 'index.html'; } if ( 'about-us' === trim( $p, '/' ) ) { return 'about-us.html'; } return '#' . trim( $p, '/' ); }
 function get_template_directory() { return $GLOBALS['sb_theme_dir']; }
 function get_template_directory_uri() { return '../theme/soulblush'; }
 function add_query_arg( $k, $v = null, $url = null ) {
