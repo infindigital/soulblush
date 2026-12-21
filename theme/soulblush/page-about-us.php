@@ -1,5 +1,7 @@
 <?php
 /**
+ * Template Name: About Us
+ *
  * About Us page (used automatically for the page with the slug "about-us").
  * Editorial layout: giant wordmark over a photo, product photography in framed boxes, oversized background words.
  */

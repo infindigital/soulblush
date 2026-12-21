@@ -78,3 +78,36 @@ add_filter( 'body_class', function ( $c ) {
 	$c[] = 'sb-wc';
 	return $c;
 } );
+
+/* ---- About Us page: always use the About template, and create the page if it is missing ---- */
+add_filter( 'template_include', function ( $tpl ) {
+	if ( is_page() ) {
+		$slug = get_post_field( 'post_name', get_queried_object_id() );
+		if ( in_array( $slug, array( 'about-us', 'about', 'about-soul-blush', 'about-soulblush', 'aboutus' ), true ) ) {
+			$about = get_template_directory() . '/page-about-us.php';
+			if ( file_exists( $about ) ) {
+				return $about;
+			}
+		}
+	}
+	return $tpl;
+}, 99 );
+
+add_action( 'init', function () {
+	if ( get_option( 'sb_about_page_checked' ) ) {
+		return;
+	}
+	update_option( 'sb_about_page_checked', 1 );
+	$existing = get_page_by_path( 'about-us' );
+	if ( ! $existing ) {
+		wp_insert_post( array(
+			'post_title'  => 'About Us',
+			'post_name'   => 'about-us',
+			'post_status' => 'publish',
+			'post_type'   => 'page',
+		) );
+	} elseif ( 'publish' !== $existing->post_status ) {
+		wp_update_post( array( 'ID' => $existing->ID, 'post_status' => 'publish' ) );
+	}
+	flush_rewrite_rules( false );
+} );
