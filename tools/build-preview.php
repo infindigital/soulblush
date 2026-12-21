@@ -11,6 +11,11 @@ sb_render( 'index.html', 'Soul Blush — Get your natural skin in a natural way'
 	include get_template_directory() . '/front-page.php';
 } );
 
+/* ---- About ---- */
+sb_render( 'about-us.html', 'About Us — Soul Blush', 'page page-template', function () {
+	include get_template_directory() . '/page-about-us.php';
+} );
+
 /* ---- Shop (all products; filtering/sorting is done client-side in the preview) ---- */
 sb_render( 'shop.html', 'Shop — Soul Blush', 'post-type-archive-product woocommerce woocommerce-page', function () {
 	get_header();

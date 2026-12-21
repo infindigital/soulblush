@@ -64,7 +64,7 @@ function wp_head() {
 	}
 	echo '<meta name="theme-color" content="#1c472a">' . "\n";
 	echo '<link rel="icon" href="' . $u . '/img/favicon.png" type="image/png">' . "\n";
-	foreach ( array( 'base', 'home', 'scene', 'shop' ) as $c ) { echo '<link rel="stylesheet" href="' . $u . '/css/' . $c . '.css">' . "\n"; }
+	foreach ( array( 'base', 'home', 'scene', 'shop', 'about' ) as $c ) { echo '<link rel="stylesheet" href="' . $u . '/css/' . $c . '.css">' . "\n"; }
 	echo '<title>' . esc_html( $GLOBALS['sb_title'] ?? 'Soul Blush — Get your natural skin in a natural way' ) . '</title>' . "\n";
 	echo '<meta name="description" content="Natural skincare, hair, lip and body care made with eco-certified organic ingredients — crafted in Mangaluru.">' . "\n";
 }

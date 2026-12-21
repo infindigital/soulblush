@@ -35,6 +35,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'soulblush-home', $uri . '/css/home.css', array( 'soulblush-base' ), $v );
 	wp_enqueue_style( 'soulblush-scene', $uri . '/css/scene.css', array( 'soulblush-home' ), $v );
 	wp_enqueue_style( 'soulblush-shop', $uri . '/css/shop.css', array( 'soulblush-base' ), $v );
+	wp_enqueue_style( 'soulblush-about', $uri . '/css/about.css', array( 'soulblush-base' ), $v );
 
 	wp_enqueue_script( 'gsap', $uri . '/js/vendor/gsap.min.js', array(), '3.15.1', true );
 	wp_enqueue_script( 'gsap-scrolltrigger', $uri . '/js/vendor/ScrollTrigger.min.js', array( 'gsap' ), '3.15.1', true );
