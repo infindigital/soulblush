@@ -1,76 +1,98 @@
 <?php
 /**
  * About Us page (used automatically for the page with the slug "about-us").
+ * Editorial layout: giant wordmark over a photo, product photography in framed boxes, oversized background words.
  */
 defined( 'ABSPATH' ) || exit;
 get_header();
 
-$pillars = array(
-	array( 'Cruelty free', 'Our products are 100% pure and focus on organic, cruelty-free formulas, which tend to be healthier and are completely chemical free.', '<path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6.2 5.3 5.3 0 0 1 21.3 12C19 16.6 12 21 12 21Z"/>' ),
-	array( 'Hand made', 'We are the manufacturer of our own products. We believe in the power of doing things by hand.', '<path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V5.5a1.5 1.5 0 0 1 3 0V12m0-3.5a1.5 1.5 0 0 1 3 0V15c0 3.3-2.7 6-6 6h-1.5C8 21 6 19.5 4.9 17.4L3 13.8a1.5 1.5 0 0 1 2.4-1.7L7 14"/>' ),
-	array( 'No sulphates · Paraben free', 'All our soaps and cleansers are completely free from sulphates.', '<path d="M12 3c3 3.5 5.5 6.4 5.5 10a5.5 5.5 0 0 1-11 0C6.5 9.4 9 6.5 12 3Z"/><path d="m9.5 13.5 1.8 1.8 3.4-3.6"/>' ),
-	array( 'Free from synthetic fragrance oils', 'The aroma you get from our products comes from plant oils and essential oils.', '<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c2-4 5-7 9-9"/>' ),
+/* Product photography, pulled from the shop by slug (first gallery image). */
+$sb_ab_img = function ( $slug ) {
+	$p = function_exists( 'sb_product_by_slug' ) ? sb_product_by_slug( $slug ) : null;
+	return $p ? array( 'src' => $p['img_large'], 'url' => $p['url'], 'alt' => sb_title( $p['name'] ) ) : array( 'src' => '', 'url' => '#', 'alt' => '' );
+};
+$im_hero   = $sb_ab_img( 'colrem-blush-liquid-lipstick' );
+$im_serum  = $sb_ab_img( 'soulblush-skin-brightening-kumkumadi-facial-oil-15ml' );
+$im_milk   = $sb_ab_img( 'soulblush-goatmilk-cleansing-milk' );
+$im_baby   = $sb_ab_img( 'soulblush-juinor-care-saffy-and-soft-face-wash-120ml-2' );
+$im_tint   = $sb_ab_img( 'soulblush-pure-glow-rice-skin-tint-bbcc-cream-35gm' );
+$im_gel    = $sb_ab_img( 'soulblush-pure-organic-aloevera-gel-for-skin-and-hair' );
+$im_cream  = $sb_ab_img( 'soulblush-pearl-milk-of-roses-moisturizer-60gm' );
+$shop      = function_exists( 'sb_shop_url' ) ? sb_shop_url() : home_url( '/shop/' );
+
+$arrow = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+
+$promises = array(
+	array( 'Cruelty free', 'Our products are 100% pure and focus on organic, cruelty-free formulas, which tend to be healthier and are completely chemical free.' ),
+	array( 'Hand made', 'We are the manufacturer of our own products. We believe in the power of doing things by hand.' ),
+	array( 'No sulphates · Paraben free', 'All our soaps and cleansers are completely free from sulphates.' ),
+	array( 'No synthetic fragrance oils', 'The aroma you get from our products comes from plant oils and essential oils.' ),
 );
 ?>
 
-<!-- ===================== HERO ===================== -->
-<section class="sb-page-hero sb-ab-hero">
-	<div class="container">
-		<p class="eyebrow"><span class="dot"></span>About us</p>
-		<h1 class="sb-page-hero__title" data-split>Welcome to <em>Soul Blush</em></h1>
-		<p class="sb-ab-hero__lead" data-reveal>A radiant journey through the heart of Mangalore, Karnataka, India. We invite you to embark on a voyage of self-care and natural beauty, inspired by the rich traditions and bountiful resources of this coastal paradise.</p>
-	</div>
-	<?php if ( function_exists( 'sb_leaves' ) ) { sb_leaves( 6 ); } ?>
+<!-- ===================== HERO: giant wordmark over photo ===================== -->
+<section class="ab-hero">
+	<?php if ( $im_hero['src'] ) : ?><img class="ab-hero__img" src="<?php echo esc_url( $im_hero['src'] ); ?>" alt="" fetchpriority="high"><?php endif; ?>
+	<h1 class="ab-hero__word" aria-label="Soul Blush"><span data-ab-word>Soul Blush</span></h1>
 </section>
 
-<!-- ===================== STORY ===================== -->
-<section class="sb-ab-story">
-	<div class="container sb-ab-story__grid">
-		<?php $hero_p = function_exists( 'sb_product_by_slug' ) ? sb_product_by_slug( 'soulblush-pearl-milk-of-roses-moisturizer-60gm' ) : null; ?>
-		<figure class="sb-ab-story__media" data-reveal>
-			<?php if ( $hero_p ) : ?>
-			<a href="<?php echo esc_url( $hero_p['url'] ); ?>"><img src="<?php echo esc_url( $hero_p['img_large'] ); ?>" alt="<?php echo esc_attr( sb_title( $hero_p['name'] ) ); ?>" loading="lazy"></a>
-			<?php endif; ?>
-			<figcaption><img src="<?php echo esc_url( sb_asset( 'img/logo-badge.png' ) ); ?>" alt="" width="64" height="64"><span>Made by hand<br>in Mangaluru</span></figcaption>
-		</figure>
-		<div class="sb-ab-story__copy" data-reveal>
-			<p class="eyebrow"><span class="dot"></span>Our story</p>
-			<h2 class="sb-h2">Get your natural skin in a <em>natural way</em></h2>
-			<p class="sb-ab-story__big">Soul Blush is thoughtful self-care with carefully curated formulas that enhance natural beauty. Committed to safe, cruelty-free and ethically sourced. Every product is handmade using certified natural ingredients.</p>
-			<p>We are committed to only selling exceptional all-natural products and the best organic products that we feel comfortable using on ourselves, our friends and our families.</p>
-			<div class="sb-ab-story__btns">
-				<a class="btn" href="<?php echo esc_url( function_exists( 'sb_shop_url' ) ? sb_shop_url() : home_url( '/shop/' ) ); ?>"><span>Shop the collection</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-			</div>
+<!-- ===================== INTRO ===================== -->
+<section class="ab-intro">
+	<div class="container ab-intro__grid">
+		<div class="ab-intro__copy" data-reveal>
+			<h2 class="ab-h">Get your natural skin in a <em>natural way</em></h2>
+			<p class="ab-sm">Welcome to Soul Blush, a radiant journey through the heart of Mangalore, Karnataka, India. We invite you to embark on a voyage of self-care and natural beauty, inspired by the rich traditions and bountiful resources of this coastal paradise.</p>
+			<p class="ab-sm">Soul Blush is thoughtful self-care with carefully curated formulas that enhance natural beauty. Committed to safe, cruelty-free and ethically sourced. Every product is handmade using certified natural ingredients.</p>
+			<a class="ab-btn" href="<?php echo esc_url( $shop ); ?>"><span>Shop the collection</span><?php echo $arrow; // phpcs:ignore ?></a>
+		</div>
+		<a class="ab-frame ab-intro__img" href="<?php echo esc_url( $im_serum['url'] ); ?>" data-reveal><img src="<?php echo esc_url( $im_serum['src'] ); ?>" alt="<?php echo esc_attr( $im_serum['alt'] ); ?>" loading="lazy"></a>
+	</div>
+</section>
+
+<!-- ===================== PURE CARE ===================== -->
+<section class="ab-care">
+	<div class="container ab-care__grid">
+		<a class="ab-frame ab-care__a" href="<?php echo esc_url( $im_milk['url'] ); ?>" data-reveal><img src="<?php echo esc_url( $im_milk['src'] ); ?>" alt="<?php echo esc_attr( $im_milk['alt'] ); ?>" loading="lazy"></a>
+		<a class="ab-frame ab-care__b" href="<?php echo esc_url( $im_baby['url'] ); ?>" data-reveal><img src="<?php echo esc_url( $im_baby['src'] ); ?>" alt="<?php echo esc_attr( $im_baby['alt'] ); ?>" loading="lazy"></a>
+		<div class="ab-care__copy" data-reveal>
+			<h2 class="ab-h">Pure care <em>by nature</em></h2>
+			<p class="ab-sm">We are committed to only selling exceptional all-natural products and the best organic products that we feel comfortable using on ourselves, our friends and our families.</p>
+			<p class="ab-sm">Handmade in small batches in Mangaluru, with plant oils and essential oils for every aroma.</p>
+			<a class="ab-frame ab-care__c" href="<?php echo esc_url( $im_tint['url'] ); ?>"><img src="<?php echo esc_url( $im_tint['src'] ); ?>" alt="<?php echo esc_attr( $im_tint['alt'] ); ?>" loading="lazy"></a>
 		</div>
 	</div>
 </section>
 
-<!-- ===================== PROMISES ===================== -->
-<section class="sb-ab-promise">
+<!-- ===================== PROMISES + GIANT WORD ===================== -->
+<section class="ab-promise">
 	<div class="container">
-		<header class="sb-head sb-head--center">
-			<p class="eyebrow eyebrow--center"><span class="dot"></span>What we stand for</p>
-			<h2 class="sb-h2" data-split>Four promises in <em>every jar</em></h2>
-		</header>
-		<ol class="sb-ab-promise__grid">
-			<?php foreach ( $pillars as $i => $pl ) : ?>
-			<li class="sb-ab-card" data-reveal>
-				<span class="sb-ab-card__num"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
-				<svg class="sb-ab-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo $pl[2]; // phpcs:ignore ?></svg>
-				<h3><?php echo esc_html( $pl[0] ); ?></h3>
-				<p><?php echo esc_html( $pl[1] ); ?></p>
-			</li>
-			<?php endforeach; ?>
-		</ol>
+		<div class="ab-promise__top">
+			<h2 class="ab-h" data-reveal>Four promises <em>in every jar</em></h2>
+			<ol class="ab-promise__list">
+				<?php foreach ( $promises as $i => $pl ) : ?>
+				<li data-reveal><span><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><div><h3><?php echo esc_html( $pl[0] ); ?></h3><p><?php echo esc_html( $pl[1] ); ?></p></div></li>
+				<?php endforeach; ?>
+			</ol>
+		</div>
+	</div>
+	<div class="ab-giant" aria-hidden="true"><span data-ab-giant>natural</span></div>
+	<div class="container ab-promise__bottom">
+		<a class="ab-frame ab-promise__a" href="<?php echo esc_url( $im_cream['url'] ); ?>" data-reveal><img src="<?php echo esc_url( $im_cream['src'] ); ?>" alt="<?php echo esc_attr( $im_cream['alt'] ); ?>" loading="lazy"></a>
+		<a class="ab-frame ab-promise__b" href="<?php echo esc_url( $im_gel['url'] ); ?>" data-reveal><img src="<?php echo esc_url( $im_gel['src'] ); ?>" alt="<?php echo esc_attr( $im_gel['alt'] ); ?>" loading="lazy"></a>
+		<div class="ab-promise__copy" data-reveal>
+			<p class="ab-sm">Every formula is made to be gentle on skin and kind to the planet — nothing you would not use on your own family.</p>
+			<a class="ab-btn ab-btn--ghost" href="<?php echo esc_url( $shop ); ?>"><span>Catalog</span></a>
+		</div>
 	</div>
 </section>
 
 <!-- ===================== CLOSING ===================== -->
-<section class="sb-ab-close">
-	<div class="container" data-reveal>
+<section class="ab-close">
+	<?php if ( $im_hero['src'] ) : ?><img class="ab-close__img" src="<?php echo esc_url( $im_gel['src'] ); ?>" alt="" loading="lazy"><?php endif; ?>
+	<div class="container ab-close__in" data-reveal>
 		<img src="<?php echo esc_url( sb_asset( 'img/logo-badge.png' ) ); ?>" alt="" width="84" height="84">
 		<blockquote>Only exceptional, all-natural products — the kind we are happy to use on ourselves, our friends and our families.</blockquote>
-		<a class="btn" href="<?php echo esc_url( function_exists( 'sb_shop_url' ) ? sb_shop_url() : home_url( '/shop/' ) ); ?>"><span>Start your ritual</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+		<a class="ab-btn ab-btn--light" href="<?php echo esc_url( $shop ); ?>"><span>Start your ritual</span><?php echo $arrow; // phpcs:ignore ?></a>
 	</div>
 </section>
 
