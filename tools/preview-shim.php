@@ -146,6 +146,8 @@ function sb_categories() {
 }
 
 /* ---------- theme helpers (after shim so function_exists() guards defer to the shim) ---------- */
+// Preview has no blog posts → the home blog section renders nothing.
+if ( ! function_exists( 'sb_latest_posts' ) ) { function sb_latest_posts( $n = 2 ) { return array(); } }
 require get_template_directory() . '/inc/helpers.php';
 
 /** Render a page to preview/<file>. */

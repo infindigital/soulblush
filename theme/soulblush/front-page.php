@@ -112,23 +112,22 @@ foreach ( $powder_slugs as $sl ) { $pp = sb_product_by_slug( $sl ); if ( $pp ) {
 get_template_part( 'template-parts/home-powders', null, array( 'powders' => $powders ) );
 ?>
 
-<!-- ===================== DUO BANNERS ===================== -->
+<!-- ===================== LATEST BLOGS (only when posts exist) ===================== -->
 <?php
-$jr    = sb_product_by_slug( 'soulblush-juinor-care-saffy-and-soft-face-wash-120ml-2' );
-$bride = sb_product_by_slug( 'bridal-kit' );
+$sb_posts = function_exists( 'sb_latest_posts' ) ? sb_latest_posts( 2 ) : array();
+if ( ! empty( $sb_posts ) ) :
 ?>
 <section class="sb-section sb-duo">
 	<div class="container sb-duo__grid" data-stagger>
-		<a class="sb-banner sb-banner--junior" href="<?php echo esc_url( add_query_arg( 'product_cat', 'junior-care', sb_shop_url() ) ); ?>" data-cursor="Explore">
-			<span class="sb-banner__img"><?php if ( $jr ) : ?><img src="<?php echo esc_url( $jr['img_large'] ); ?>" alt="" loading="lazy"><?php endif; ?></span>
-			<span class="sb-banner__txt"><small>Junior care</small><b>Saffy &amp; soft,<br>made for little skin</b><span class="btn btn--cream btn--sm"><span>Shop junior care</span><?php sb_icon( 'arrow' ); ?></span></span>
+		<?php foreach ( $sb_posts as $bp ) : ?>
+		<a class="sb-banner" href="<?php echo esc_url( $bp['url'] ); ?>" data-cursor="Read">
+			<span class="sb-banner__img"><?php if ( $bp['img'] ) : ?><img src="<?php echo esc_url( $bp['img'] ); ?>" alt="" loading="lazy"><?php endif; ?></span>
+			<span class="sb-banner__txt"><small><?php echo esc_html( $bp['cat'] ? $bp['cat'] : 'Journal' ); ?></small><b><?php echo esc_html( $bp['title'] ); ?></b><span class="btn btn--cream btn--sm"><span>Read more</span><?php sb_icon( 'arrow' ); ?></span></span>
 		</a>
-		<a class="sb-banner sb-banner--bridal" href="<?php echo esc_url( $bride ? $bride['url'] : sb_shop_url() ); ?>" data-cursor="View">
-			<span class="sb-banner__img"><?php if ( $bride ) : ?><img src="<?php echo esc_url( $bride['img_large'] ); ?>" alt="" loading="lazy"><?php endif; ?></span>
-			<span class="sb-banner__txt"><small>Gifting</small><b>The bridal kit,<br>a glow to remember</b><span class="btn btn--cream btn--sm"><span>View the kit<?php echo $bride ? ' · ' . esc_html( sb_money( $bride['price'] ) ) : ''; ?></span><?php sb_icon( 'arrow' ); ?></span></span>
-		</a>
+		<?php endforeach; ?>
 	</div>
 </section>
+<?php endif; ?>
 
 <!-- ===================== TESTIMONIALS ===================== -->
 <section class="sb-section sb-voices">

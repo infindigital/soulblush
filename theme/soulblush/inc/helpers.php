@@ -215,3 +215,24 @@ if ( ! function_exists( 'sb_title' ) ) {
 		return $n ? ( function_exists( 'mb_strtoupper' ) ? mb_strtoupper( mb_substr( $n, 0, 1 ) ) . mb_substr( $n, 1 ) : ucfirst( $n ) ) : $name;
 	}
 }
+
+
+/** Latest published blog posts for the home page; empty array when there are none. */
+if ( ! function_exists( 'sb_latest_posts' ) ) {
+	function sb_latest_posts( $n = 2 ) {
+		$q   = new WP_Query( array( 'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => (int) $n, 'ignore_sticky_posts' => true, 'no_found_rows' => true ) );
+		$out = array();
+		while ( $q->have_posts() ) {
+			$q->the_post();
+			$cats  = get_the_category();
+			$out[] = array(
+				'url'   => get_permalink(),
+				'title' => get_the_title(),
+				'img'   => get_the_post_thumbnail_url( get_the_ID(), 'large' ),
+				'cat'   => $cats ? $cats[0]->name : '',
+			);
+		}
+		wp_reset_postdata();
+		return $out;
+	}
+}
