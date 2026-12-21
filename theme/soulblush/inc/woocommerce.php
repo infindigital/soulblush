@@ -84,10 +84,10 @@ add_filter( 'template_include', function ( $tpl ) {
 	if ( is_page() ) {
 		$slug = get_post_field( 'post_name', get_queried_object_id() );
 		$contact = get_template_directory() . '/page-contact-us.php';
-		if ( in_array( $slug, array( 'contact-us', 'contact', 'contactus' ), true ) && file_exists( $contact ) ) {
+		if ( ( 0 === strpos( $slug, 'contact' ) || 'contact us' === strtolower( trim( get_the_title( get_queried_object_id() ) ) ) ) && file_exists( $contact ) ) {
 			return $contact;
 		}
-		if ( in_array( $slug, array( 'about-us', 'about', 'about-soul-blush', 'about-soulblush', 'aboutus' ), true ) ) {
+		if ( 0 === strpos( $slug, 'about' ) || 'about us' === strtolower( trim( get_the_title( get_queried_object_id() ) ) ) ) {
 			$about = get_template_directory() . '/page-about-us.php';
 			if ( file_exists( $about ) ) {
 				return $about;

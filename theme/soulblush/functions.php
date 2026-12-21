@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'SB_VERSION', '1.1.3' );
+define( 'SB_VERSION', '1.1.4' );
 
 require_once get_template_directory() . '/inc/helpers.php';
 require_once get_template_directory() . '/inc/woocommerce.php';
