@@ -26,20 +26,13 @@ $pillars = array(
 <!-- ===================== STORY ===================== -->
 <section class="sb-ab-story">
 	<div class="container sb-ab-story__grid">
-		<div class="sb-ab-story__media" data-reveal>
-			<?php
-			$collage = array( 'natural-sunscreen-with-spf-50-60gm', 'colrem-blush-liquid-lipstick', 'soulblush-pearl-milk-of-roses-moisturizer-60gm', 'soulblush-goatmilk-cleansing-milk' );
-			foreach ( $collage as $slug ) :
-				$cp = function_exists( 'sb_product_by_slug' ) ? sb_product_by_slug( $slug ) : null;
-				if ( ! $cp ) { continue; }
-			?>
-			<a class="sb-ab-tile" href="<?php echo esc_url( $cp['url'] ); ?>">
-				<img src="<?php echo esc_url( $cp['img_large'] ); ?>" alt="<?php echo esc_attr( sb_title( $cp['name'] ) ); ?>" loading="lazy">
-				<span><?php echo esc_html( sb_title( $cp['name'] ) ); ?></span>
-			</a>
-			<?php endforeach; ?>
-			<div class="sb-ab-story__badge"><img src="<?php echo esc_url( sb_asset( 'img/logo-badge.png' ) ); ?>" alt="" width="64" height="64"><span>Made by hand<br>in Mangaluru</span></div>
-		</div>
+		<?php $hero_p = function_exists( 'sb_product_by_slug' ) ? sb_product_by_slug( 'soulblush-pearl-milk-of-roses-moisturizer-60gm' ) : null; ?>
+		<figure class="sb-ab-story__media" data-reveal>
+			<?php if ( $hero_p ) : ?>
+			<a href="<?php echo esc_url( $hero_p['url'] ); ?>"><img src="<?php echo esc_url( $hero_p['img_large'] ); ?>" alt="<?php echo esc_attr( sb_title( $hero_p['name'] ) ); ?>" loading="lazy"></a>
+			<?php endif; ?>
+			<figcaption><img src="<?php echo esc_url( sb_asset( 'img/logo-badge.png' ) ); ?>" alt="" width="64" height="64"><span>Made by hand<br>in Mangaluru</span></figcaption>
+		</figure>
 		<div class="sb-ab-story__copy" data-reveal>
 			<p class="eyebrow"><span class="dot"></span>Our story</p>
 			<h2 class="sb-h2">Get your natural skin in a <em>natural way</em></h2>
