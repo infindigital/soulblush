@@ -18,57 +18,56 @@ $faqs   = array(
 $chev = '<svg class="ct-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 ?>
 <main class="ct">
-	<section class="ct-info">
-		<div class="container ct-info__grid">
-			<div class="ct-info__item">
-				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-				<div><small>Our Email</small><a href="mailto:soulblush77@gmail.com">soulblush77@gmail.com</a></div>
-			</div>
-			<div class="ct-info__item">
-				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-				<div><small>Our phone number</small><a href="tel:+917019775677">+91 7019775677</a></div>
-			</div>
-			<div class="ct-info__item">
-				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-				<div><small>Our Address</small><span>Mangalore</span></div>
+	<!-- ===== Contact card: green details panel + form ===== -->
+	<section class="ct-card-wrap">
+		<div class="container">
+			<div class="ct-card" data-reveal>
+				<aside class="ct-side">
+					<span class="ct-eyebrow">Information · About us</span>
+					<h1 class="ct-h1">Contact us for <em>any questions</em></h1>
+					<ul class="ct-list">
+						<li><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>Our Email</small><a href="mailto:soulblush77@gmail.com">soulblush77@gmail.com</a></div></li>
+						<li><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><small>Our phone number</small><a href="tel:+917019775677">+91 7019775677</a></div></li>
+						<li><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Our Address</small><span>Mangalore</span></div></li>
+					</ul>
+					<svg class="ct-leaf" viewBox="0 0 120 160" aria-hidden="true"><path d="M60 4C20 40 6 84 60 156 114 84 100 40 60 4z" fill="currentColor"/><path d="M60 30v120" stroke="#1c472a" stroke-width="2" fill="none" opacity=".35"/></svg>
+				</aside>
+				<div class="ct-formbox">
+					<?php if ( 'sent' === $status ) : ?><p class="ct-note ct-note--ok">Thank you — your message has been sent. We will get back to you soon.</p><?php elseif ( 'error' === $status ) : ?><p class="ct-note ct-note--err">Sorry, something went wrong. Please fill in your name, a valid email and a message, then try again.</p><?php endif; ?>
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+						<input type="hidden" name="action" value="sb_contact">
+						<?php wp_nonce_field( 'sb_contact', 'sb_contact_nonce' ); ?>
+						<input type="text" name="sb_website" value="" tabindex="-1" autocomplete="off" class="ct-hp" aria-hidden="true">
+						<div class="ct-row">
+							<label>Your Name<input type="text" name="sb_name" required></label>
+							<label>Your Email<input type="email" name="sb_email" required></label>
+						</div>
+						<div class="ct-row">
+							<label>Phone Number<input type="tel" name="sb_phone"></label>
+							<label>Company<input type="text" name="sb_company"></label>
+						</div>
+						<label>Your Message<textarea name="sb_message" rows="6" required></textarea></label>
+						<button type="submit" class="ab-btn"><span>Ask a question</span></button>
+					</form>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<section class="ct-main">
-		<div class="container ct-main__grid">
-			<div class="ct-faq" data-reveal>
+	<!-- ===== FAQ: centred, numbered ===== -->
+	<section class="ct-faq-sec">
+		<div class="container ct-faq-in">
+			<div class="ct-faq-head" data-reveal>
 				<span class="ct-eyebrow">Information · Questions</span>
-				<h2 class="ct-h">Frequently asked questions</h2>
-				<div class="ct-acc">
-					<?php foreach ( $faqs as $i => $f ) : ?>
-					<div class="ct-acc__item<?php echo 0 === $i ? ' is-open' : ''; ?>">
-						<button type="button" class="ct-acc__q" aria-expanded="<?php echo 0 === $i ? 'true' : 'false'; ?>"><span><?php echo esc_html( $f[0] ); ?></span><?php echo $chev; // phpcs:ignore ?></button>
-						<div class="ct-acc__a"><div><p><?php echo esc_html( $f[1] ); ?></p></div></div>
-					</div>
-					<?php endforeach; ?>
-				</div>
+				<h2 class="ct-h2">Frequently asked <em>questions</em></h2>
 			</div>
-
-			<div class="ct-form" data-reveal>
-				<span class="ct-eyebrow">Information · About us</span>
-				<h2 class="ct-h">Contact us for any questions</h2>
-				<?php if ( 'sent' === $status ) : ?><p class="ct-note ct-note--ok">Thank you — your message has been sent. We will get back to you soon.</p><?php elseif ( 'error' === $status ) : ?><p class="ct-note ct-note--err">Sorry, something went wrong. Please fill in your name, a valid email and a message, then try again.</p><?php endif; ?>
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-					<input type="hidden" name="action" value="sb_contact">
-					<?php wp_nonce_field( 'sb_contact', 'sb_contact_nonce' ); ?>
-					<input type="text" name="sb_website" value="" tabindex="-1" autocomplete="off" class="ct-hp" aria-hidden="true">
-					<div class="ct-row">
-						<label>Your Name<input type="text" name="sb_name" required></label>
-						<label>Your Email<input type="email" name="sb_email" required></label>
-					</div>
-					<div class="ct-row">
-						<label>Phone Number<input type="tel" name="sb_phone"></label>
-						<label>Company<input type="text" name="sb_company"></label>
-					</div>
-					<label>Your Message<textarea name="sb_message" rows="6" required></textarea></label>
-					<button type="submit" class="ab-btn"><span>Ask a question</span></button>
-				</form>
+			<div class="ct-acc" data-reveal>
+				<?php foreach ( $faqs as $i => $f ) : ?>
+				<div class="ct-acc__item<?php echo 0 === $i ? ' is-open' : ''; ?>">
+					<button type="button" class="ct-acc__q" aria-expanded="<?php echo 0 === $i ? 'true' : 'false'; ?>"><b><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></b><span><?php echo esc_html( $f[0] ); ?></span><?php echo $chev; // phpcs:ignore ?></button>
+					<div class="ct-acc__a"><div><p><?php echo esc_html( $f[1] ); ?></p></div></div>
+				</div>
+				<?php endforeach; ?>
 			</div>
 		</div>
 	</section>
