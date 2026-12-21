@@ -236,3 +236,14 @@ if ( ! function_exists( 'sb_latest_posts' ) ) {
 		return $out;
 	}
 }
+
+/** Booking button: link + label are editable in Appearance → Customize → Booking button. */
+if ( ! function_exists( 'sb_book_url' ) ) {
+	function sb_book_url() {
+		return trim( (string) get_theme_mod( 'sb_book_url', home_url( '/contact-us/' ) ) );
+	}
+	function sb_book_label() {
+		$l = trim( (string) get_theme_mod( 'sb_book_label', 'Book an appointment' ) );
+		return $l ? $l : 'Book an appointment';
+	}
+}

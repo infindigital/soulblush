@@ -162,3 +162,5 @@ if ( ! function_exists( 'wp_list_pluck' ) ) { function wp_list_pluck( $list, $fi
 
 if ( ! function_exists( 'admin_url' ) ) { function admin_url( $p = '' ) { return '#'; } }
 if ( ! function_exists( 'wp_nonce_field' ) ) { function wp_nonce_field() {} }
+
+if ( ! function_exists( 'get_theme_mod' ) ) { function get_theme_mod( $k, $d = '' ) { return $d; } }

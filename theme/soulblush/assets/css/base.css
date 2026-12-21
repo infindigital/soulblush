@@ -382,3 +382,9 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
 /* keep the header (and its close/burger button) above the full-screen mobile menu */
 body.menu-open .sb-header { z-index: 120; top: 12px; transform: none; }
 body.menu-open .sb-header__bar { background: rgba(255, 253, 248, .95); }
+
+/* Booking button */
+.sb-bookbtn { display: inline-flex; align-items: center; height: 46px; padding: 0 22px; border-radius: 999px; background: var(--leaf, #c0d95c); color: var(--green-900, #14361f); font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; transition: background .35s, color .35s, transform .35s; }
+.sb-bookbtn:hover { background: var(--green, #1c472a); color: var(--cream, #ead8b6); transform: translateY(-2px); }
+@media (max-width: 1020px) { .sb-bookbtn { height: 40px; padding: 0 14px; font-size: .64rem; letter-spacing: .06em; } }
+@media (max-width: 520px) { .sb-bookbtn { display: none; } }

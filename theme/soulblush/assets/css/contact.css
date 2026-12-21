@@ -52,3 +52,6 @@
 	.ct-acc__a p { padding-left: 26px; }
 	.ct-acc__q { padding: 18px; }
 }
+
+.ct-acc__a .ct-book { padding-top: 0; }
+.ct-acc__a .ct-book .ab-btn { margin-top: 0; }
