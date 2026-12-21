@@ -165,3 +165,27 @@ add_action( 'customize_register', function ( $wp ) {
 	$wp->add_setting( 'sb_book_label', array( 'default' => 'Book an appointment', 'sanitize_callback' => 'sanitize_text_field' ) );
 	$wp->add_control( 'sb_book_label', array( 'section' => 'sb_booking', 'label' => __( 'Button text', 'soulblush' ), 'type' => 'text' ) );
 } );
+
+/* ---- Customizer: Google Analytics ---- */
+add_action( 'customize_register', function ( $wp ) {
+	$wp->add_section( 'sb_analytics', array( 'title' => __( 'Google Analytics', 'soulblush' ), 'priority' => 31, 'description' => __( 'Paste your GA4 Measurement ID (looks like G-XXXXXXXXXX). Leave empty to turn tracking off.', 'soulblush' ) ) );
+	$wp->add_setting( 'sb_ga_id', array(
+		'default'           => '',
+		'sanitize_callback' => function ( $v ) {
+			$v = strtoupper( trim( (string) $v ) );
+			return preg_match( '/^(G|UA|AW)-[A-Z0-9-]+$/', $v ) ? $v : '';
+		},
+	) );
+	$wp->add_control( 'sb_ga_id', array( 'section' => 'sb_analytics', 'label' => __( 'Measurement ID', 'soulblush' ), 'type' => 'text', 'input_attrs' => array( 'placeholder' => 'G-XXXXXXXXXX' ) ) );
+} );
+
+add_action( 'wp_head', function () {
+	$id = (string) get_theme_mod( 'sb_ga_id', '' );
+	if ( ! $id || is_customize_preview() ) {
+		return;
+	}
+	?>
+<script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo esc_attr( $id ); ?>"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','<?php echo esc_js( $id ); ?>');</script>
+	<?php
+}, 1 );
