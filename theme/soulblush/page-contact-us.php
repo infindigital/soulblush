@@ -65,7 +65,7 @@ $chev = '<svg class="ct-chev" viewBox="0 0 24 24" fill="none" stroke="currentCol
 				<?php foreach ( $faqs as $i => $f ) : ?>
 				<div class="ct-acc__item<?php echo 0 === $i ? ' is-open' : ''; ?>">
 					<button type="button" class="ct-acc__q" aria-expanded="<?php echo 0 === $i ? 'true' : 'false'; ?>"><b><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></b><span><?php echo esc_html( $f[0] ); ?></span><?php echo $chev; // phpcs:ignore ?></button>
-					<div class="ct-acc__a"><div><p><?php echo esc_html( $f[1] ); ?></p><?php if ( 1 === $i && sb_book_url() ) : ?><p class="ct-book"><a class="ab-btn" href="<?php echo esc_url( sb_book_url() ); ?>"><span><?php echo esc_html( sb_book_label() ); ?></span></a></p><?php endif; ?></div></div>
+					<div class="ct-acc__a"><div><p><?php echo esc_html( $f[1] ); ?></p><?php if ( 1 === $i && sb_book_url() ) : ?><p class="ct-book"><a class="ab-btn" href="<?php echo esc_url( sb_book_url() ); ?>" target="_blank" rel="noopener"><span><?php echo esc_html( sb_book_label() ); ?></span></a></p><?php endif; ?></div></div>
 				</div>
 				<?php endforeach; ?>
 			</div>

@@ -58,7 +58,7 @@
 		<div class="sb-actions">
 			<button class="sb-iconbtn" type="button" data-open="search" aria-label="<?php esc_attr_e( 'Search', 'soulblush' ); ?>"><?php sb_icon( 'search' ); ?></button>
 			<a class="sb-iconbtn sb-iconbtn--account" href="<?php echo esc_url( sb_account_url() ); ?>" aria-label="<?php esc_attr_e( 'My account', 'soulblush' ); ?>"><?php sb_icon( 'user' ); ?></a>
-			<?php if ( sb_book_url() ) : ?><a class="sb-bookbtn" href="<?php echo esc_url( sb_book_url() ); ?>"><?php echo esc_html( sb_book_label() ); ?></a><?php endif; ?>
+			<?php if ( sb_book_url() ) : ?><a class="sb-bookbtn" href="<?php echo esc_url( sb_book_url() ); ?>" target="_blank" rel="noopener"><?php echo esc_html( sb_book_label() ); ?></a><?php endif; ?>
 			<button class="sb-bagbtn magnetic" type="button" data-open="cart" aria-label="<?php esc_attr_e( 'Open bag', 'soulblush' ); ?>">
 				<?php sb_icon( 'bag' ); ?>
 				<span class="sb-bagbtn__txt"><?php esc_html_e( 'Bag', 'soulblush' ); ?></span>

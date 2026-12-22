@@ -160,8 +160,8 @@ add_action( 'admin_post_sb_contact', 'sb_handle_contact' );
 /* ---- Customizer: booking button link ---- */
 add_action( 'customize_register', function ( $wp ) {
 	$wp->add_section( 'sb_booking', array( 'title' => __( 'Booking button', 'soulblush' ), 'priority' => 30, 'description' => __( 'The "Book an appointment" button in the header and on the Contact page. Leave the link empty to hide the button.', 'soulblush' ) ) );
-	$wp->add_setting( 'sb_book_url', array( 'default' => home_url( '/book-appointment/' ), 'sanitize_callback' => 'esc_url_raw' ) );
-	$wp->add_control( 'sb_book_url', array( 'section' => 'sb_booking', 'label' => __( 'Booking link (URL)', 'soulblush' ), 'type' => 'url' ) );
+	$wp->add_setting( 'sb_book_url', array( 'default' => 'https://wa.aisensy.com/aab9x9', 'sanitize_callback' => 'esc_url_raw' ) );
+	$wp->add_control( 'sb_book_url', array( 'section' => 'sb_booking', 'label' => __( 'Booking link (WhatsApp / any URL)', 'soulblush' ), 'type' => 'url' ) );
 	$wp->add_setting( 'sb_book_label', array( 'default' => 'Book an appointment', 'sanitize_callback' => 'sanitize_text_field' ) );
 	$wp->add_control( 'sb_book_label', array( 'section' => 'sb_booking', 'label' => __( 'Button text', 'soulblush' ), 'type' => 'text' ) );
 } );
