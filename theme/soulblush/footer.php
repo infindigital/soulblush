@@ -30,7 +30,7 @@
 				<h3><?php esc_html_e( 'Say hello', 'soulblush' ); ?></h3>
 				<a href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', sb_phone() ) ); ?>"><?php sb_icon( 'phone' ); echo esc_html( sb_phone() ); ?></a>
 				<span><?php sb_icon( 'pin' ); ?>Mangaluru, Karnataka</span>
-				<a class="btn btn--cream btn--sm magnetic" href="<?php echo esc_url( home_url( '/book-appointment/' ) ); ?>"><?php esc_html_e( 'Book an appointment', 'soulblush' ); ?><?php sb_icon( 'arrow' ); ?></a>
+				<a class="btn btn--cream btn--sm magnetic" href="<?php echo esc_url( sb_book_url() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Book an appointment', 'soulblush' ); ?><?php sb_icon( 'arrow' ); ?></a>
 			</div>
 		</div>
 		<div class="sb-footer__giant" aria-hidden="true">Soul Blush</div>

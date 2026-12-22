@@ -162,7 +162,7 @@ if ( ! empty( $sb_posts ) ) :
 			<h2 class="sb-h2 sb-h2--light" data-split>Skin deserves a<br><em>personal touch</em></h2>
 			<p class="lead lead--light">Book an appointment and let our experts match you with the right treatment and routine.</p>
 			<div class="sb-cta__btns">
-				<a class="btn btn--cream magnetic" href="<?php echo esc_url( home_url( '/book-appointment/' ) ); ?>"><span>Book an appointment</span><?php sb_icon( 'arrow' ); ?></a>
+				<a class="btn btn--cream magnetic" href="<?php echo esc_url( sb_book_url() ); ?>" target="_blank" rel="noopener"><span>Book an appointment</span><?php sb_icon( 'arrow' ); ?></a>
 				<a class="btn btn--outline-light magnetic" href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', sb_phone() ) ); ?>"><?php sb_icon( 'phone' ); ?><span><?php echo esc_html( sb_phone() ); ?></span></a>
 			</div>
 		</div>
