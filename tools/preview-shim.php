@@ -164,3 +164,5 @@ if ( ! function_exists( 'admin_url' ) ) { function admin_url( $p = '' ) { return
 if ( ! function_exists( 'wp_nonce_field' ) ) { function wp_nonce_field() {} }
 
 if ( ! function_exists( 'get_theme_mod' ) ) { function get_theme_mod( $k, $d = '' ) { return $d; } }
+
+if ( ! function_exists( 'sanitize_email' ) ) { function sanitize_email( $e ) { return trim( (string) $e ); } }

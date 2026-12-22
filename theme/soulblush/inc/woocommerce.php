@@ -148,7 +148,7 @@ function sb_handle_contact() {
 		wp_safe_redirect( add_query_arg( 'sb_contact', 'error', $back ) );
 		exit;
 	}
-	$to   = apply_filters( 'sb_contact_recipient', 'soulblush77@gmail.com' );
+	$to   = apply_filters( 'sb_contact_recipient', sb_contact_email() ? sb_contact_email() : get_option( 'admin_email' ) );
 	$body = "Name: $name\nEmail: $email\nPhone: $phone\nCompany: $comp\n\n$msg";
 	$ok   = wp_mail( $to, 'Soul Blush website enquiry from ' . $name, $body, array( 'Reply-To: ' . $name . ' <' . $email . '>' ) );
 	wp_safe_redirect( add_query_arg( 'sb_contact', $ok ? 'sent' : 'error', $back ) );
@@ -189,3 +189,14 @@ add_action( 'wp_head', function () {
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','<?php echo esc_js( $id ); ?>');</script>
 	<?php
 }, 1 );
+
+/* ---- Customizer: contact details (Contact page + enquiry form recipient) ---- */
+add_action( 'customize_register', function ( $wp ) {
+	$wp->add_section( 'sb_contact', array( 'title' => __( 'Contact details', 'soulblush' ), 'priority' => 32, 'description' => __( 'Shown on the Contact page. Enquiries from the contact form are emailed to the address below.', 'soulblush' ) ) );
+	$wp->add_setting( 'sb_contact_email', array( 'default' => 'soulblush777@gmail.com', 'sanitize_callback' => 'sanitize_email' ) );
+	$wp->add_control( 'sb_contact_email', array( 'section' => 'sb_contact', 'label' => __( 'Email', 'soulblush' ), 'type' => 'email' ) );
+	$wp->add_setting( 'sb_contact_phone', array( 'default' => '+91 7019775677', 'sanitize_callback' => 'sanitize_text_field' ) );
+	$wp->add_control( 'sb_contact_phone', array( 'section' => 'sb_contact', 'label' => __( 'Phone number', 'soulblush' ), 'type' => 'text' ) );
+	$wp->add_setting( 'sb_contact_address', array( 'default' => 'Mangalore', 'sanitize_callback' => 'sanitize_text_field' ) );
+	$wp->add_control( 'sb_contact_address', array( 'section' => 'sb_contact', 'label' => __( 'Address', 'soulblush' ), 'type' => 'text' ) );
+} );

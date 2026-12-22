@@ -247,3 +247,10 @@ if ( ! function_exists( 'sb_book_url' ) ) {
 		return $l ? $l : 'Book an appointment';
 	}
 }
+
+/** Contact details: editable in Appearance → Customize → Contact details. */
+if ( ! function_exists( 'sb_contact_email' ) ) {
+	function sb_contact_email() { return sanitize_email( get_theme_mod( 'sb_contact_email', 'soulblush777@gmail.com' ) ); }
+	function sb_contact_phone() { return trim( (string) get_theme_mod( 'sb_contact_phone', '+91 7019775677' ) ); }
+	function sb_contact_address() { return trim( (string) get_theme_mod( 'sb_contact_address', 'Mangalore' ) ); }
+}
