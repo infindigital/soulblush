@@ -4,8 +4,7 @@
  *
  * Rules (same as the snippet that was in use):
  *  - exactly 1 item in the bag ............ single-item charge (default ₹65)
- *  - any product with quantity 2 or more .. bulk charge (default ₹90)
- *  - several different products, 1 each ... the normal Flat rate set in WooCommerce → Settings → Shipping
+ *  - 2 or more items (different products or quantity 2+) .. bulk charge (default ₹90)
  * Only the "Flat rate" method is changed. Amounts are editable in Appearance → Customize → Shipping charges.
  */
 defined( 'ABSPATH' ) || exit;
@@ -23,12 +22,7 @@ add_filter( 'woocommerce_package_rates', function ( $rates, $package ) {
 	if ( 1 === $count ) {
 		$cost = $single;
 	} elseif ( $count >= 2 ) {
-		foreach ( WC()->cart->get_cart() as $item ) {
-			if ( (int) $item['quantity'] >= 2 ) {
-				$cost = $bulk;
-				break;
-			}
-		}
+		$cost = $bulk;
 	}
 
 	if ( null !== $cost ) {
@@ -46,9 +40,9 @@ add_action( 'customize_register', function ( $wp ) {
 	$wp->add_section( 'sb_shipping', array(
 		'title'       => __( 'Shipping charges', 'soulblush' ),
 		'priority'    => 33,
-		'description' => __( 'Flat-rate shipping amounts. One item in the bag = single-item charge. Any product with quantity 2 or more = bulk charge. Other carts use the Flat rate set in WooCommerce → Settings → Shipping.', 'soulblush' ),
+		'description' => __( 'Flat-rate shipping amounts. One item in the bag = single-item charge. Two or more items (different products, or the same product twice) = bulk charge.', 'soulblush' ),
 	) );
-	foreach ( array( 'sb_ship_single' => array( 65, __( 'Single-item charge', 'soulblush' ) ), 'sb_ship_bulk' => array( 90, __( 'Bulk charge (quantity 2 or more)', 'soulblush' ) ) ) as $id => $d ) {
+	foreach ( array( 'sb_ship_single' => array( 65, __( 'Single-item charge', 'soulblush' ) ), 'sb_ship_bulk' => array( 90, __( 'Bulk charge (2 or more items)', 'soulblush' ) ) ) as $id => $d ) {
 		$wp->add_setting( $id, array( 'default' => $d[0], 'sanitize_callback' => function ( $v ) { return max( 0, (float) $v ); } ) );
 		$wp->add_control( $id, array( 'section' => 'sb_shipping', 'label' => $d[1], 'type' => 'number', 'input_attrs' => array( 'min' => 0, 'step' => 1 ) ) );
 	}
